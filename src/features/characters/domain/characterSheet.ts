@@ -1,3 +1,5 @@
+export type SheetValues = Record<string, string | boolean | null | undefined>;
+
 export const abilities = [
   { id: "strength", bonusId: "str-bonus", label: "Strength", abbreviation: "Str" },
   { id: "dexterity", bonusId: "dex-bonus", label: "Dexterity", abbreviation: "Dex" },
@@ -37,9 +39,9 @@ export const savingThrows = [
   { id: "save-cha", ability: "charisma" },
 ];
 
-const numericValue = (value) => Number(value) || 0;
+const numericValue = (value: SheetValues[string]) => Number(value) || 0;
 
-export function proficiencyBonusForClass(classAndLevel = "") {
+export function proficiencyBonusForClass(classAndLevel: string = "") {
   const level = Number(classAndLevel.match(/\d+/)?.[0] ?? 1);
   if (level >= 1 && level <= 4) return 2;
   if (level >= 5 && level <= 8) return 3;
@@ -49,17 +51,19 @@ export function proficiencyBonusForClass(classAndLevel = "") {
   return 0;
 }
 
-export function readSavedValues(storage) {
-  const values = {};
+export function readSavedValues(storage: Pick<Storage, "length" | "key" | "getItem">) {
+  const values: SheetValues = {};
   for (let index = 0; index < storage.length; index += 1) {
     const key = storage.key(index);
     if (key !== null) values[key] = storage.getItem(key);
   }
-  values.proficiency ??= String(proficiencyBonusForClass(values.class ?? ""));
+  values.proficiency ??= String(proficiencyBonusForClass(
+    typeof values.class === "string" ? values.class : "",
+  ));
   return values;
 }
 
-export function calculateAbilityBonuses(values) {
+export function calculateAbilityBonuses(values: SheetValues): Record<string, string> {
   return Object.fromEntries(
     abilities.map(({ id, bonusId }) => {
       const score = values[id];
@@ -71,12 +75,14 @@ export function calculateAbilityBonuses(values) {
   );
 }
 
-export function calculateSheet(values) {
+export function calculateSheet(values: SheetValues) {
   const abilityBonuses = calculateAbilityBonuses(values);
   const proficiency = numericValue(values.proficiency);
-  const bonuses = {};
-  const calculateBonus = ({ id, ability }, bonusId) => {
-    const statBonus = numericValue(abilityBonuses[abilities.find((stat) => stat.id === ability).bonusId]);
+  const bonuses: Record<string, string> = {};
+  const calculateBonus = ({ id, ability }: { id: string; ability: string }, bonusId: string) => {
+    const stat = abilities.find((item) => item.id === ability);
+    if (!stat) throw new Error(`Unknown ability: ${ability}`);
+    const statBonus = numericValue(abilityBonuses[stat.bonusId]);
     const proficient = values[id] === true || values[id] === "true";
     const userBonus = numericValue(values[`${bonusId}-user`]);
     bonuses[bonusId] = String(statBonus + (proficient ? proficiency : 0) + userBonus);
@@ -92,13 +98,14 @@ export function calculateSheet(values) {
   };
 }
 
-export function getBonusBase(values, bonusId) {
+export function getBonusBase(values: SheetValues, bonusId: string) {
   const skill = skills.find(({ id }) => `${id}-bonus` === bonusId);
   const save = savingThrows.find(({ id }) => `${id}-bonus` === bonusId);
   const entry = skill ?? save;
   if (!entry) return null;
 
   const ability = abilities.find(({ id }) => id === entry.ability);
+  if (!ability) throw new Error(`Unknown ability: ${entry.ability}`);
   const statBonus = numericValue(calculateAbilityBonuses(values)[ability.bonusId]);
   return statBonus + (values[entry.id] === true || values[entry.id] === "true"
     ? numericValue(values.proficiency)

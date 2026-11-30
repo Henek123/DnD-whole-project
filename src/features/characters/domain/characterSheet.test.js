@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateSheet, getBonusBase, proficiencyBonusForClass, readSavedValues } from "./characterSheet.js";
+import { calculateSheet, getBonusBase, proficiencyBonusForClass, readSavedValues } from "./characterSheet.ts";
 
 test("proficiency bonus follows the D&D character level bands", () => {
   assert.equal(proficiencyBonusForClass("Wizard"), 2);

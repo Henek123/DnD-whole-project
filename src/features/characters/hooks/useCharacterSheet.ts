@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ChangeEvent, FocusEvent } from "react";
 import {
   calculateSheet,
   getBonusBase,
@@ -8,12 +9,13 @@ import {
 
 export default function useCharacterSheet() {
   const [values, setValues] = useState(() => readSavedValues(window.localStorage));
-  const [bonusDrafts, setBonusDrafts] = useState({});
+  const [bonusDrafts, setBonusDrafts] = useState<Record<string, string>>({});
   const { abilityBonuses, bonuses, passiveWis } = calculateSheet(values);
   const derived = { ...bonuses, ...bonusDrafts, passiveWis };
 
-  function handleFieldChange(event) {
-    const { id, type, checked, value } = event.target;
+  function handleFieldChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
+    const { id, type, value } = event.target;
+    const checked = event.target instanceof HTMLInputElement && event.target.checked;
     if (!id) return;
 
     const fieldValue = type === "checkbox" ? checked : value;
@@ -33,12 +35,12 @@ export default function useCharacterSheet() {
     });
   }
 
-  function handleBonusChange(event) {
+  function handleBonusChange(event: ChangeEvent<HTMLInputElement>) {
     const { id, value } = event.target;
     setBonusDrafts((drafts) => ({ ...drafts, [id]: value }));
   }
 
-  function handleBonusBlur(event) {
+  function handleBonusBlur(event: FocusEvent<HTMLInputElement>) {
     const { id } = event.target;
     const base = getBonusBase(values, id);
     if (base === null || bonusDrafts[id] === undefined) return;

@@ -1,12 +1,13 @@
 import React from 'react';
 import { fetchMonsterList, loadMonsterDetails } from '../api/monsters';
+import type { MonsterDetail, MonsterSummary } from '../api/monsters';
 
 export default function useMonsters() {
-  const [monsterList, setMonsterList] = React.useState([]);
-  const [monsters, setMonsters] = React.useState({});
+  const [monsterList, setMonsterList] = React.useState<MonsterSummary[]>([]);
+  const [monsters, setMonsters] = React.useState<Record<string, MonsterDetail>>({});
   const [loadingList, setLoadingList] = React.useState(true);
   const [completed, setCompleted] = React.useState(0);
-  const [failures, setFailures] = React.useState([]);
+  const [failures, setFailures] = React.useState<string[]>([]);
   const [listError, setListError] = React.useState('');
   const [retry, setRetry] = React.useState(0);
 

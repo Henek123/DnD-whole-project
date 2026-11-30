@@ -1,7 +1,7 @@
 import React from 'react'
 import './styles/Spell.css'
 import {UnmountClosed} from 'react-collapse';
-import {getCachedSpell, getSpell} from '../api/spells.js'
+import {getCachedSpell, getSpell} from '../api/spells'
 import { Bookmark, Check, ChevronDown } from 'lucide-react';
 
 const diceRollRegex = /(\b\d+d\d+\b)/gi;

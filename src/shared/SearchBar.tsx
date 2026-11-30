@@ -1,14 +1,28 @@
 import { useId, useState } from 'react'
 import { Search } from 'lucide-react'
 
+type SearchBarProps = {
+  label: string
+  placeholder: string
+  itemName: string
+  count: number
+  onSearch: (value: string) => void
+  sortOption: string
+  onSortChange: (value: string) => void
+  sortOptions: ReadonlyArray<{ value: string; label: string }>
+  sortClassName?: string
+  countClassName?: string
+  sortingClassName?: string
+}
+
 export default function SearchBar({
   label, placeholder, itemName, count, onSearch, sortOption, onSortChange, sortOptions,
   sortClassName, countClassName, sortingClassName,
-}) {
+}: SearchBarProps) {
   const [searchInput, setSearchInput] = useState('')
   const sortingId = useId()
 
-  function updateSearch(value) {
+  function updateSearch(value: string) {
     setSearchInput(value)
     onSearch(value.trim().toLowerCase())
   }

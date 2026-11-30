@@ -1,9 +1,12 @@
 import React from 'react';
 import {getSpells} from '../api/spells';
+import type { SpellSummary } from '../api/spells';
+
+type SpellFilter = { levels: number[]; classes: string[]; schools: string[] };
 
 export function useSpellFilter() {
-    const [spellFilter, setSpellFilter] = React.useState({levels: [], classes: [], schools: []});
-    const updateSpellFilter = React.useCallback(nextFilter => {
+    const [spellFilter, setSpellFilter] = React.useState<SpellFilter>({levels: [], classes: [], schools: []});
+    const updateSpellFilter = React.useCallback((nextFilter: SpellFilter) => {
         setSpellFilter(previous => {
             const sameClasses = previous.classes.length === nextFilter.classes.length &&
                 previous.classes.every((className, index) => className === nextFilter.classes[index]);
@@ -17,13 +20,13 @@ export function useSpellFilter() {
             };
         });
     }, []);
-    return [spellFilter, updateSpellFilter];
+    return [spellFilter, updateSpellFilter] as const;
 }
 
-export function useFilteredSpells(values, filterName) {
-    const [spells, setSpells] = React.useState(null);
+export function useFilteredSpells(values: string[], filterName: 'className' | 'school') {
+    const [spells, setSpells] = React.useState<SpellSummary[] | null>(null);
     const [isLoading, setIsLoading] = React.useState(false);
-    const [error, setError] = React.useState(null);
+    const [error, setError] = React.useState<Error | null>(null);
     const [attempt, setAttempt] = React.useState(0);
     const retry = React.useCallback(() => setAttempt(previous => previous + 1), []);
 
@@ -43,15 +46,15 @@ export function useFilteredSpells(values, filterName) {
         Promise.all(values.map(value => getSpells({[filterName]: value})))
             .then(lists => {
                 if (!cancelled) {
-                    const byIndex = new Map();
+                    const byIndex = new Map<string, SpellSummary>();
                     lists.forEach(list => list.forEach(spell => {
                         if (!byIndex.has(spell.index)) byIndex.set(spell.index, spell);
                     }));
                     setSpells([...byIndex.values()]);
                 }
             })
-            .catch(error => {
-                if (!cancelled) setError(error);
+            .catch((error: unknown) => {
+                if (!cancelled) setError(error instanceof Error ? error : new Error(String(error)));
             })
             .finally(() => {
                 if (!cancelled) setIsLoading(false);
@@ -65,10 +68,10 @@ export function useFilteredSpells(values, filterName) {
     return {spells, isLoading, error, retry};
 }
 
-export default function useSpellLists(classes, schools) {
-    const [spellSummaries, setSpellSummaries] = React.useState([]);
+export default function useSpellLists(classes: string[], schools: string[]) {
+    const [spellSummaries, setSpellSummaries] = React.useState<SpellSummary[]>([]);
     const [isLoading, setIsLoading] = React.useState(true);
-    const [error, setError] = React.useState(null);
+    const [error, setError] = React.useState<Error | null>(null);
     const [attempt, setAttempt] = React.useState(0);
     const classResults = useFilteredSpells(classes, 'className');
     const schoolResults = useFilteredSpells(schools, 'school');
@@ -82,8 +85,8 @@ export default function useSpellLists(classes, schools) {
             .then(spells => {
                 if (!cancelled) setSpellSummaries(spells);
             })
-            .catch(error => {
-                if (!cancelled) setError(error);
+            .catch((error: unknown) => {
+                if (!cancelled) setError(error instanceof Error ? error : new Error(String(error)));
             })
             .finally(() => {
                 if (!cancelled) setIsLoading(false);

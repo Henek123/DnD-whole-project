@@ -5,10 +5,32 @@ const MAX_CONCURRENT_REQUESTS = 8;
 const REQUEST_INTERVAL = 50;
 const REQUEST_TIMEOUT = 15000;
 
-function readCache(key) {
+export type MonsterSummary = { index: string; name: string };
+export type MonsterDetail = MonsterSummary & Record<string, unknown>;
+type CacheEntry = { data: unknown; expiresAt: number };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isMonster(value: unknown): value is MonsterDetail {
+  return isRecord(value) && typeof value.index === 'string' && typeof value.name === 'string';
+}
+
+function isMonsterList(value: unknown): value is MonsterSummary[] {
+  return Array.isArray(value) && value.every(isMonster);
+}
+
+function readCache(key: string): CacheEntry | null {
   try {
     const value = localStorage.getItem(CACHE_PREFIX + key);
-    if (value) return JSON.parse(value);
+    if (value) {
+      const cached: unknown = JSON.parse(value);
+      if (isRecord(cached) && 'data' in cached && typeof cached.expiresAt === 'number') {
+        return { data: cached.data, expiresAt: cached.expiresAt };
+      }
+      throw new Error('Invalid monster cache entry');
+    }
     if (key === 'list') return null;
     const legacy = localStorage.getItem(key);
     if (!legacy) return null;
@@ -22,7 +44,7 @@ function readCache(key) {
   }
 }
 
-function writeCache(key, data) {
+function writeCache(key: string, data: unknown) {
   try {
     localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({
       data,
@@ -33,7 +55,7 @@ function writeCache(key, data) {
   }
 }
 
-function wait(ms, signal) {
+function wait(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
     if (signal.aborted) {
       reject(new DOMException('Request aborted', 'AbortError'));
@@ -51,7 +73,7 @@ function wait(ms, signal) {
   });
 }
 
-async function fetchWithTimeout(url, signal) {
+async function fetchWithTimeout(url: string, signal: AbortSignal) {
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal.aborted) abort();
@@ -65,32 +87,37 @@ async function fetchWithTimeout(url, signal) {
   }
 }
 
-export async function fetchMonsterList(signal) {
+export async function fetchMonsterList(signal: AbortSignal): Promise<{ monsters: MonsterSummary[]; stale: boolean }> {
   try {
     const response = await fetchWithTimeout(API_URL, signal);
     if (!response.ok) throw new Error(`Monster list request failed (HTTP ${response.status})`);
-    const data = await response.json();
-    if (!Array.isArray(data.results)) throw new Error('Invalid monster list response');
+    const data: unknown = await response.json();
+    if (!isRecord(data) || !isMonsterList(data.results)) throw new Error('Invalid monster list response');
     writeCache('list', data.results);
     return { monsters: data.results, stale: false };
   } catch (error) {
     if (signal.aborted) throw error;
     const cached = readCache('list');
-    if (Array.isArray(cached?.data)) return { monsters: cached.data, stale: true };
+    if (isMonsterList(cached?.data)) return { monsters: cached.data, stale: true };
     throw error;
   }
 }
 
-export async function loadMonsterDetails(monsters, signal, onMonster, onComplete) {
+export async function loadMonsterDetails(
+  monsters: ReadonlyArray<Pick<MonsterSummary, 'index'>>,
+  signal: AbortSignal,
+  onMonster: (monster: MonsterDetail) => void,
+  onComplete: (index: string, error: unknown) => void,
+): Promise<void> {
   let nextRequestAt = 0;
   let pauseUntil = 0;
   let nextIndex = 0;
-  const pending = [];
+  const pending: Array<Pick<MonsterSummary, 'index'>> = [];
 
   for (const item of monsters) {
     if (signal.aborted) return;
     const cached = readCache(item.index);
-    if (cached?.data?.index === item.index && cached.data.name) {
+    if (cached && isMonster(cached.data) && cached.data.index === item.index && cached.data.name) {
       onMonster(cached.data);
       if (cached.expiresAt > Date.now()) {
         onComplete(item.index, null);
@@ -100,7 +127,7 @@ export async function loadMonsterDetails(monsters, signal, onMonster, onComplete
     pending.push(item);
   }
 
-  async function fetchDetail(index) {
+  async function fetchDetail(index: string): Promise<MonsterDetail> {
     for (let attempt = 0; attempt < 3; attempt++) {
       const start = Math.max(Date.now(), nextRequestAt, pauseUntil);
       nextRequestAt = start + REQUEST_INTERVAL;
@@ -120,8 +147,8 @@ export async function loadMonsterDetails(monsters, signal, onMonster, onComplete
         continue;
       }
       if (response.ok) {
-        const data = await response.json();
-        if (data.index !== index || !data.name) throw new Error(`Invalid monster response for ${index}`);
+        const data: unknown = await response.json();
+        if (!isMonster(data) || data.index !== index || !data.name) throw new Error(`Invalid monster response for ${index}`);
         return data;
       }
       if ((response.status !== 429 && response.status < 500) || attempt === 2) {
@@ -129,13 +156,14 @@ export async function loadMonsterDetails(monsters, signal, onMonster, onComplete
       }
       const retryAfter = response.headers.get('Retry-After');
       const seconds = Number(retryAfter);
-      const retryDate = Date.parse(retryAfter);
+      const retryDate = retryAfter === null ? NaN : Date.parse(retryAfter);
       const delay = retryAfter && Number.isFinite(seconds)
         ? seconds * 1000
         : Number.isFinite(retryDate) ? retryDate - Date.now() : 1000 * (2 ** attempt);
       if (response.status === 429) pauseUntil = Math.max(pauseUntil, Date.now() + Math.max(0, delay));
       else await wait(Math.max(0, delay), signal);
     }
+    throw new Error(`Monster ${index} request failed after retries`);
   }
 
   async function worker() {

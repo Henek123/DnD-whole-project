@@ -13,6 +13,14 @@ npm run dev
 ```
 
 Use `npm run build` to type-check and create a production build.
+The project is migrating incrementally to TypeScript. Strict checking applies
+to TypeScript files; JavaScript files are not yet type-checked.
+
+With Node.js 24 or newer, run the character and API boundary tests with:
+
+```sh
+node --test src/features/characters/domain/characterSheet.test.js src/features/monsters/api/monsters.node.test.js src/features/spells/api/spells.node.test.js
+```
 
 ## Deploy to GitHub Pages
 
