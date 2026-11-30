@@ -1,0 +1,252 @@
+.spell-card{
+    background-color: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    padding: 1em;
+    border: solid 2px var(--color-border);
+    border-radius: 1em;
+    color: var(--color-text-primary);
+}
+.ReactCollapse--collapse {
+    transition: height 500ms;
+}
+.spell-card-header{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5em;
+}
+.spell-card-header h2{
+    margin: 0;
+}
+.spell-card-subheader{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.spell-card-subheader-bottom p{
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.spell-card-subheader-bottom{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.75em;
+    align-items: start;
+    font-style: italic;
+    margin-bottom: 0.5em;
+}
+.spell-card-subheader-divider{
+    grid-column: 1 / -1;
+}
+.description{
+    text-align: justify;
+}
+.spell-name{
+    max-width: 90%;
+    width: 70%;
+    display: inline-block;
+}
+.spell-card p{
+    margin: 0.125em;
+}
+.spell-card hr{
+    border: 0;
+    height: 2px;
+    width: 100%;
+    background-color: var(--color-accent-subtle);
+}
+.expander{
+    font-style: normal;
+    user-select: none;
+    position: relative;
+    width: auto;
+    height: auto;
+    border: 0;
+    top: 3px;
+    background: transparent;
+    box-shadow: none;
+    font-size: inherit;
+    color: inherit;
+    margin-left: auto;
+    cursor: pointer;
+    transition: transform 200ms ease;
+}
+.tag{
+    display: inline-block;
+    margin-bottom: 0.5em;
+    margin-right: 0.5em;
+    font-size: 0.8em;
+    background-color: var(--color-accent-subtle);
+    padding: 0.2em 0.5em;
+    border-radius: 0.5em;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+.expander:hover,
+.expander:focus-visible{
+    opacity: 0.8;
+}
+.expander path{
+    stroke: var(--color-text-secondary);
+}
+.expander-icon {
+    transition: transform 200ms ease;
+}
+.expander-icon.is-expanded {
+    transform: rotate(180deg);
+    transition: transform 350ms ease-in-out;
+}
+.add-remove-top{
+    cursor: pointer;
+    position: relative;
+    top: 3px;
+    z-index: 0;
+    user-select: none;
+    border: 0;
+    background: transparent;
+    transition: opacity 200ms ease;
+}
+.add-remove-top:hover{
+    background: transparent;
+    border: 0;
+    opacity: 0.7;
+}
+.add-remove-top:focus-visible{
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.add-remove-top:disabled,
+.prepared:disabled{
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.retry-button{
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.25em 0.6em;
+    font-size: 0.9em;
+}
+.saved path{
+    stroke: var(--color-primary);
+    fill: var(--color-primary);
+}
+.not-saved path{
+    fill: none;
+    stroke: var(--color-text-secondary);
+}
+.prepared-control{
+    position: relative;
+    display: inline-flex;
+    margin-bottom: 8px;
+}
+.prepared-control .prepared{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.prepared-content{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 5px 10px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+.prepared-mark{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 2px solid var(--color-border);
+    border-radius: 5px;
+    color: var(--color-surface);
+}
+.prepared-mark svg{
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+}
+.prepared:checked + .prepared-content{
+    border-color: var(--color-primary);
+    background: var(--color-accent-subtle);
+    color: var(--color-primary);
+}
+.prepared:checked + .prepared-content .prepared-mark{
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+}
+.prepared:checked + .prepared-content .prepared-mark svg{
+    opacity: 1;
+}
+.prepared-control:hover .prepared:not(:disabled) + .prepared-content{
+    border-color: var(--color-primary);
+}
+.prepared:focus-visible + .prepared-content{
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.prepared-control .prepared:disabled{
+    cursor: not-allowed;
+}
+.prepared:disabled + .prepared-content{
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+@media screen and (max-width: 1000px){
+    .spell-card-subheader-bottom{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media screen and (max-width: 760px){
+    .prepared-content{
+        min-height: 44px;
+    }
+    .spell-card-subheader-bottom{
+        grid-template-columns: 1fr;
+    }
+}
+@media screen and (max-width: 400px){
+    .spell-card > p{
+        font-size: 14px;
+    }
+    .spell-name{
+        font-size: 22px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ReactCollapse--collapse,
+    .expander-icon,
+    .prepared-content {
+        transition: none;
+    }
+}
+@media (forced-colors: active){
+    .prepared-control{
+        align-items: center;
+    }
+    .prepared-control .prepared{
+        position: static;
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+    }
+    .prepared-mark{
+        display: none;
+    }
+}

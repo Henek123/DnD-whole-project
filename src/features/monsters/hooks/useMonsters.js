@@ -1,0 +1,52 @@
+import React from 'react';
+import { fetchMonsterList, loadMonsterDetails } from '../api/monsters';
+
+export default function useMonsters() {
+  const [monsterList, setMonsterList] = React.useState([]);
+  const [monsters, setMonsters] = React.useState({});
+  const [loadingList, setLoadingList] = React.useState(true);
+  const [completed, setCompleted] = React.useState(0);
+  const [failures, setFailures] = React.useState([]);
+  const [listError, setListError] = React.useState('');
+  const [retry, setRetry] = React.useState(0);
+
+  React.useEffect(() => {
+    const controller = new AbortController();
+    setLoadingList(true);
+    setListError('');
+    setCompleted(0);
+    setFailures([]);
+
+    async function load() {
+      try {
+        const result = await fetchMonsterList(controller.signal);
+        if (controller.signal.aborted) return;
+        setMonsterList(result.monsters);
+        setLoadingList(false);
+        if (result.stale) setListError('Could not refresh the monster list. Showing the saved list.');
+        await loadMonsterDetails(result.monsters, controller.signal, monster => {
+          setMonsters(previous => ({ ...previous, [monster.index]: monster }));
+        }, (index, error) => {
+          setCompleted(previous => previous + 1);
+          if (error) {
+            console.error(`Could not load monster ${index}:`, error);
+            setFailures(previous => [...previous, index]);
+          }
+        });
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error('Could not load the monster list:', error);
+        setLoadingList(false);
+        setListError('Could not load the monster list.');
+      }
+    }
+
+    load();
+    return () => controller.abort();
+  }, [retry]);
+
+  return {
+    monsterList, monsters, loadingList, completed, failures, listError,
+    retryLoading: () => setRetry(previous => previous + 1),
+  };
+}

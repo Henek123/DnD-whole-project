@@ -1,0 +1,67 @@
+.app-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 20px;
+  background: rgb(50, 59, 76);
+  color: #fff;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+main {
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.sheet-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  padding: 3px;
+}
+
+.sheet-tabs button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--sheet-line);
+  border-radius: 8px;
+  background: var(--sheet-bg);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sheet-tabs button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-hover);
+}
+
+.sheet-tabs button[aria-selected="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-accent-subtle);
+  color: var(--color-primary-hover);
+}
+
+@media (max-width: 760px) {
+  .sheet-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .sheet-tabs button {
+    padding: 8px 4px;
+    font-size: 0.75rem;
+  }
+
+  main {
+    padding: 24px 16px 40px;
+  }
+}

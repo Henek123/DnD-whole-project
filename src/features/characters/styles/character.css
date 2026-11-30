@@ -1,0 +1,295 @@
+.main-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.first-column > .flex-row-nowrap {
+  display: grid;
+  grid-template-columns: minmax(92px, 0.7fr) minmax(0, 1.5fr);
+  gap: 8px;
+}
+
+.ability-score {
+  gap: 8px;
+}
+
+.ability-score > div {
+  align-items: center;
+  padding: 9px 5px 10px;
+  gap: 6px;
+  border: 3px double var(--sheet-line);
+  border-radius: 10px 10px 45% 45% / 10px 10px 24px 24px;
+  text-align: center;
+}
+
+.ability-score label {
+  color: var(--color-text-secondary);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.ability-bonus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  border: 1px solid var(--sheet-line);
+  border-radius: 50%;
+  background: var(--color-accent-subtle);
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+input.ability {
+  width: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  text-align: center;
+}
+
+.skill-container {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.inspiration-container, .proficiency-container, .wis-passive {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  font-size: 0.8rem;
+}
+
+#inspiration, #proficiency, #passive-wis {
+  width: 48px;
+  padding: 7px 4px;
+  text-align: center;
+}
+
+.saving-throws, .skills {
+  padding: 10px;
+}
+
+.saving-throws > div, .skills > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+}
+
+.saving-throws label, .skills label {
+  font-weight: 400;
+}
+
+input.saves-bonus, input.skill-bonus {
+  width: 38px;
+  padding: 3px 2px;
+  text-align: center;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.wis-passive {
+  margin-top: 12px;
+}
+
+.other-proficiencies, .features {
+  margin-top: 12px;
+}
+
+.second-column {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.second-column > * {
+  grid-column: span 6;
+}
+
+.second-column > .armor-class, .second-column > .initiative,
+.second-column > .speed {
+  grid-column: span 2;
+}
+
+.second-column > .hit-dice, .second-column > .death-saves {
+  grid-column: span 3;
+}
+
+.armor-class, .initiative, .speed, #hp-temp, .hp-max {
+  padding: 10px;
+}
+
+.armor-class {
+  border-radius: 14px 14px 40% 40% / 14px 14px 28px 28px;
+}
+
+.armor-class input, .initiative input, .speed input {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.armor-class, .initiative, .speed, #hp-temp, .hp-current, .hp-dice {
+  align-items: stretch;
+  gap: 8px;
+}
+
+.armor-class label, .initiative label, .speed label, #hp-temp label,
+.hp-current label, .hp-dice label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.armor-class br {
+  display: none;
+}
+
+.hp-maximum, .hp-dice-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+}
+
+#max-hp, #total-dice {
+  width: 58px;
+}
+
+.death-saves {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.successes-container, .failures-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.successes-container p, .failures-container p {
+  flex-basis: 100%;
+  margin: 4px 0;
+  color: var(--color-text-secondary);
+  font-size: 0.7rem;
+}
+
+.weapon-desc, .weapon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.weapon-desc {
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.weapon input {
+  width: 100%;
+}
+
+.equipment-money {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.equipment-money > p {
+  grid-column: 1 / -1;
+}
+
+.money {
+  gap: 6px;
+}
+
+.money > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.money label {
+  min-width: 22px;
+  color: var(--color-text-secondary);
+  font-size: 0.7rem;
+}
+
+.money input {
+  width: 100%;
+}
+
+.character {
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .main-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .third-column {
+    grid-column: 1 / -1;
+  }
+
+  .character {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .char-info, .main-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .third-column {
+    grid-column: auto;
+  }
+
+  .char-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  .first-column > .flex-row-nowrap {
+    grid-template-columns: minmax(90px, 0.7fr) minmax(0, 1.5fr);
+    gap: 8px;
+  }
+
+  .saving-throws, .skills {
+    padding: 8px;
+  }
+
+  .skills > div, .saving-throws > div {
+    gap: 4px;
+    font-size: 0.7rem;
+  }
+
+  .skills > div {
+    flex-wrap: wrap;
+  }
+
+  .character {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

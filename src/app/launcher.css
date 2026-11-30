@@ -1,0 +1,337 @@
+#root {
+  min-height: 100vh;
+}
+
+.launcher {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  padding: 144px 24px 64px;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+}
+
+.launcher-header,
+.launcher-grid,
+.launcher-footer {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.launcher-header {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.launcher-eyebrow {
+  margin: 0 0 14px;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.launcher-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  text-align: center;
+  width: auto;
+}
+
+.launcher-intro {
+  margin: 18px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+}
+
+.launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.launcher-card {
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px;
+  border: 2px solid var(--color-border);
+  border-radius: 1em;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 200ms ease;
+}
+
+.launcher-card:hover {
+  border-color: var(--color-primary);
+}
+
+.launcher-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.app-shell-header :focus-visible {
+  outline: 3px solid #d3b875;
+  outline-offset: 3px;
+}
+
+.launcher-card-letter {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 28px;
+  border-radius: 0.5em;
+  color: var(--color-primary);
+  background: var(--color-accent-subtle);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.launcher-card-title {
+  margin-bottom: 10px;
+  color: var(--color-text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.launcher-card-description {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.launcher-card-action {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.launcher-footer {
+  margin-top: 28px;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.workspace {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.tool-screen {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.tool-screen .app-shell-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--header-height);
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 1px solid var(--header-border);
+  box-shadow: 0 2px 8px rgba(39, 36, 58, 0.04);
+}
+
+.tool-screen .app-shell-brand,
+.tool-screen .app-shell-actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.tool-screen .app-shell-brand h1 {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--header-text);
+  font-size: 2rem;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell-title-short {
+  display: none;
+}
+
+.tool-screen .app-shell-actions {
+  flex-shrink: 0;
+  gap: 16px;
+  padding-right: 20px;
+}
+
+.tool-screen .app-shell-actions button,
+.tool-screen .app-shell-actions a {
+  padding: 5px 0;
+  border: 0;
+  color: var(--header-text);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tool-screen .app-shell-actions button:hover,
+.tool-screen .app-shell-actions a:hover {
+  color: var(--color-primary);
+}
+
+.tool-screen .app-shell-actions button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.tool-screen .app-shell-actions .app-shell-theme {
+  display: flex;
+  padding: 5px;
+}
+
+.app-shell-feature-action {
+  max-width: 150px;
+}
+
+.app-shell-auth-status {
+  white-space: nowrap;
+}
+
+.workspace-loading {
+  margin: 0;
+  padding: calc(var(--header-height) + 24px) 24px 24px;
+  color: #c1bbc9;
+  font-family: Arial, sans-serif;
+}
+
+.account-service-error {
+  position: fixed;
+  top: var(--header-height);
+  z-index: 50;
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  background: #fff;
+  color: #a00000;
+  text-align: center;
+}
+
+@media (max-width: 1300px) {
+  .app-shell-title-prefix {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .tool-screen {
+    --header-height: 112px;
+  }
+
+  .launcher {
+    padding: calc(var(--header-height) + 48px) 18px 48px;
+  }
+
+  .tool-screen .app-shell-header {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-evenly;
+  }
+
+  .tool-screen .app-shell-brand h1 {
+    font-size: 1.25rem;
+  }
+
+  .tool-screen .app-shell-header .d20-icon {
+    width: 40px;
+    height: 40px;
+    margin: 4px;
+  }
+
+  .tool-screen .app-shell-actions {
+    flex-shrink: 1;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+  }
+
+  .tool-screen .app-shell-actions a {
+    max-width: 55px;
+  }
+
+  .app-shell-feature-action {
+    max-width: 78px;
+  }
+
+  .app-shell-auth-status {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 760px) {
+  .launcher-header {
+    margin-bottom: 30px;
+  }
+
+  .launcher-grid {
+    max-width: 460px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .launcher-card {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .launcher-card-letter {
+    margin-bottom: 18px;
+  }
+
+  .launcher-card-action {
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 500px) {
+  .tool-screen .app-shell-brand h1 {
+    font-size: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .launcher-card {
+      transition: none;
+    }
+  }
+
+  .app-shell-title-full {
+    display: none;
+  }
+
+  .app-shell-title-short {
+    display: inline;
+  }
+}

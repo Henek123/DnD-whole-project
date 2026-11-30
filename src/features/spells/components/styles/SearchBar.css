@@ -1,0 +1,78 @@
+.search-icon{
+    color: var(--color-text-primary);
+    background-color: transparent;
+    margin-left: 10px;
+    width: 14px;
+}
+.search-section{
+    color: var(--color-text-primary);
+    font-size: 14px;
+}
+.search-bar{
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    padding-left: 10px;
+    border: none;
+    height: 95%;
+    width: 95%;
+}
+.search-bar-container{
+    margin: auto;
+    min-width: 0;
+    height: 2.5em;
+    border-radius: 10px;
+    font-size: 18px;
+    box-sizing: border-box;
+    border: solid 2px var(--color-border);
+    box-shadow: 2px 2px 5px var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-surface);
+}
+.search-bar-container:focus-within{
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.search-clear-btn{
+    color: var(--color-text-primary);
+    cursor: pointer;
+    user-select: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: inherit;
+    transition: color 200ms ease;
+    margin-right: 10px;
+}
+.search-clear-btn:hover{
+    color: inherit;
+    background: transparent;
+    border: 0;
+}
+.search-clear-btn:focus-visible{
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.search-bar:focus{
+    outline: none;
+}
+.spell-count{
+    margin: 0;
+}
+.search-controls{
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0 0 0;
+    align-items: center;
+}
+.spell-sorting{
+    font-size: 14px;
+    padding: 4px;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+}

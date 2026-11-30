@@ -1,0 +1,62 @@
+/* Design tokens shared by all tools. Each app root sets data-theme="dark" to switch. */
+.tool-screen {
+  --color-primary: #8064c8;
+  --color-primary-hover: #6d51b5;
+  --color-accent-subtle: #eae3f8;
+
+  --color-bg: #eceaf2;
+  --color-surface: #fff;
+  --color-surface-secondary: #efedf4;
+
+  --color-text-primary: #27243a;
+  --color-text-secondary: #777487;
+
+  --color-border: #ded9e8;
+
+  --header-bg: #30283f;
+  --header-text: #fff;
+  --header-border: #453b56;
+  --header-active: #b49aef;
+
+  --header-height: 80px;
+  --footer-height: 40px;
+
+  --spacing-sm: 5px;
+  --spacing-md: 10px;
+  --spacing-lg: 20px;
+}
+
+.tool-screen[data-theme='dark'],
+.tool-screen [data-theme='dark'] {
+  --color-primary: #bba5f0;
+  --color-primary-hover: #d0bff8;
+  --color-accent-subtle: #382b55;
+
+  --color-bg: #171725;
+  --color-surface: #222235;
+  --color-surface-secondary: #2c2b40;
+
+  --color-text-primary: #e5e1ec;
+  --color-text-secondary: #aaa4b8;
+
+  --color-border: #38374c;
+}
+
+.tool-screen .d20-icon {
+  width: 70px;
+  height: 70px;
+  margin: var(--spacing-sm);
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #ed1c24;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+@media screen and (max-width: 760px) {
+  .tool-screen .d20-icon {
+    width: 40px;
+    height: 40px;
+    margin: 4px;
+  }
+}

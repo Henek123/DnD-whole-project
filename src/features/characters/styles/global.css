@@ -1,0 +1,37 @@
+:root {
+  font-family: Verdana, Tahoma, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --sheet-bg: #fdfcf9;
+  --sheet-panel: #fff;
+  --sheet-line: #b7adbf;
+  --sheet-shadow: rgba(48, 40, 63, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 14px;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  padding-top: var(--header-height);
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+}
+
+.app[data-theme="dark"] {
+  color-scheme: dark;
+  --sheet-bg: #222235;
+  --sheet-panel: #29283c;
+  --sheet-line: #6d627c;
+  --sheet-shadow: rgba(0, 0, 0, 0.24);
+}

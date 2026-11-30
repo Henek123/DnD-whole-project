@@ -1,0 +1,94 @@
+.spellcasting {
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+}
+
+.third-page > .container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.sixth-column, .seventh-column, .eighth-column {
+  display: grid;
+  gap: 12px;
+}
+
+.border-grey {
+  padding: 10px;
+}
+
+.cantrips > .flex-row-nowrap:first-child, .circle-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.spell-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-accent-subtle);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.spell-level p, .cantrips-border p {
+  margin: 0;
+}
+
+.cantrips-border {
+  font-weight: 700;
+}
+
+.spell-level-desc, .total-slots-desc, .expended-slots-desc {
+  color: var(--color-text-secondary);
+  font-size: 0.65rem;
+}
+
+.slot-labels {
+  display: grid;
+  grid-template-columns: 36px 1fr 1fr;
+  gap: 8px;
+}
+
+.slot-labels p {
+  margin: 0 0 4px;
+}
+
+.total-slots, .expended-slots {
+  flex: 1;
+  min-width: 0;
+}
+
+.slots-total, .slots-expended {
+  width: 100%;
+}
+
+.cantrips > .center, .circle-detail ~ .center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cantrip, .center input.full-width {
+  width: 100%;
+  padding: 5px 7px;
+  border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+  .spellcasting, .third-page > .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spellcasting-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

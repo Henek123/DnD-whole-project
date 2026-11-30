@@ -1,0 +1,58 @@
+.second-page > .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px;
+}
+
+.fourth-column, .fifth-column {
+  display: grid;
+  gap: 12px;
+}
+
+.char-appearance textarea, .char-backstory textarea,
+.additional-features textarea, .treasure textarea, .character-notes textarea {
+  min-height: 160px;
+}
+
+.character-notes {
+  margin-top: 12px;
+}
+
+.allies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.allies > p {
+  grid-column: 1 / -1;
+}
+
+.organization {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.organization label {
+  font-size: 0.75rem;
+}
+
+.organization textarea {
+  flex: 1;
+}
+
+@media (max-width: 760px) {
+  .second-page-info, .second-page > .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .appearance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  .allies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

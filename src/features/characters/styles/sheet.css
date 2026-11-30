@@ -1,0 +1,180 @@
+section {
+  margin-bottom: 28px;
+  padding: 24px;
+  border: 1px solid var(--sheet-line);
+  border-radius: 6px;
+  background: var(--sheet-bg);
+  box-shadow: 0 6px 20px var(--sheet-shadow);
+}
+
+.page-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.page-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+  letter-spacing: 0.02em;
+}
+
+.page-heading p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.flex-row-nowrap, .flex-row-wrap {
+  display: flex;
+}
+
+.flex-row-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-col, .flex-col-nowrap, .flex-col-rev-nowrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.char-info, .second-page-info, .spellcasting {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.8fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.name, .char-details, .second-page-name, .appearance,
+.spell-class, .spellcasting-details, .ability-score > div,
+.inspiration-container, .proficiency-container, .saving-throws,
+.skills, .wis-passive, .border-square, .border-triangle,
+.hp-max, #hp-temp, .border-grey {
+  min-width: 0;
+  border: 1px solid var(--sheet-line);
+  border-radius: 9px;
+  background: var(--sheet-panel);
+}
+
+.name, .second-page-name, .spell-class {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.name > div, .second-page-name, .spell-class,
+.char-details > div, .appearance > div, .spellcasting-details > div {
+  width: 100%;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.char-info .flex-col-rev-nowrap, .second-page-info .flex-col-rev-nowrap,
+.spellcasting .flex-col-rev-nowrap {
+  flex-direction: column-reverse;
+}
+
+.char-details, .appearance, .spellcasting-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 12px;
+}
+
+label {
+  font-weight: 600;
+}
+
+.char-info label, .second-page-info label, .spellcasting label,
+.weapon-desc, .grey {
+  color: var(--color-text-secondary);
+}
+
+.char-info label, .second-page-info label, .spellcasting label {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+input:not([type="checkbox"]), textarea {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  background: var(--color-surface-secondary);
+}
+
+.char-info input, .second-page-info input, .spellcasting input {
+  width: 100%;
+  padding: 6px 3px;
+  border: 0;
+  border-bottom: 1px solid var(--sheet-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+input:not([type="checkbox"]):focus-visible, textarea:focus-visible,
+button:focus-visible, input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+}
+
+.first-column, .second-column, .third-column, .fourth-column,
+.fifth-column, .sixth-column, .seventh-column, .eighth-column {
+  min-width: 0;
+}
+
+.border-square {
+  padding: 12px;
+}
+
+.border-square > p, .death-saves > p, .character-notes > label {
+  margin: 10px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.weapons-spells, .equipment-money, .allies {
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  section {
+    padding: 16px;
+  }
+}

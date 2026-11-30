@@ -1,0 +1,19 @@
+.app-error {
+  position: fixed;
+  top: var(--header-height);
+  z-index: 20;
+  width: 100%;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  background: #fff;
+  color: #a00000;
+  text-align: center;
+}
+
+.app-error button {
+  width: auto;
+  height: auto;
+  margin-left: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.9rem;
+}
