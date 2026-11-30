@@ -9,6 +9,7 @@ const featureScopes: Record<string, string> = {
 }
 
 export default defineConfig({
+  base: process.env.PAGES_BASE_PATH ? `${process.env.PAGES_BASE_PATH}/` : '/',
   plugins: [react()],
   envPrefix: ['VITE_', 'REACT_APP_'],
   css: {
