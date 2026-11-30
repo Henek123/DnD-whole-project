@@ -3,6 +3,8 @@
 A single React 19 app that brings the monster list, spell list, and character
 sheet together behind a simple tool-selection page.
 
+[Open D&D Toolkit](https://henek123.github.io/DnD-whole-project/)
+
 ## Run locally
 
 ```sh
@@ -17,18 +19,19 @@ Use `npm run build` to type-check and create a production build.
 1. In GitHub, open the repository's **Settings > Pages** and set the build
    source to **GitHub Actions**.
 2. To enable account features, add the `REACT_APP_*` settings listed below as
-   repository variables under **Settings > Secrets and variables > Actions >
-   Variables**. They are not loaded from your local `.env` file.
+   repository secrets under **Settings > Secrets and variables > Actions >
+   Secrets**. They are not loaded from your local `.env` file.
 3. Add your Pages hostname (for example, `henek123.github.io`) to Firebase
    Authentication's authorized domains.
 4. Push to `main`, or run **Deploy to GitHub Pages** from the Actions tab. The
    workflow builds with the Pages base path and publishes the resulting site.
 
-Firebase web configuration is included in the public build; it is not secret.
-Use Firebase Security Rules and appropriate API key restrictions to protect
-your project. Without the configuration, the deployed app runs as a guest.
-Browser-local character sheets and guest data are not transferred from
-localhost to the deployed site.
+Although stored as GitHub secrets, Firebase web configuration is included in
+the public browser build and can be seen by visitors. Never put private
+credentials in these settings. Use Firebase Security Rules and appropriate API
+key restrictions to protect your project. Without the configuration, the
+deployed app runs as a guest. Browser-local character sheets and guest data are
+not transferred from localhost to the deployed site.
 
 ## Project structure
 
