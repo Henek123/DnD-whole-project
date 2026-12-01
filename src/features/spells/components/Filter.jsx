@@ -14,7 +14,8 @@ export default function LevelFilter(props) {
   const [levelFilter, setLevelFilter] = React.useState(new Set());
   const [classFilter, setClassFilter] = React.useState(new Set());
   const [schoolFilter, setSchoolFilter] = React.useState(new Set());
-  const {handleClick, onClose, showLevel = true} = props;
+  const [preparedFilter, setPreparedFilter] = React.useState(false);
+  const {handleClick, onClose, showLevel = true, showPrepared = true} = props;
 
   const levels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
   const classes = ['bard', 'cleric', 'druid', 'paladin', 'sorcerer', 'warlock', 'wizard'];
@@ -25,14 +26,16 @@ export default function LevelFilter(props) {
     handleClick({
       levels: [...levelFilter].map(Number),
       classes: [...classFilter],
-      schools: [...schoolFilter]
+      schools: [...schoolFilter],
+      prepared: preparedFilter
     });
-  }, [levelFilter, classFilter, schoolFilter, handleClick])
+  }, [levelFilter, classFilter, schoolFilter, preparedFilter, handleClick])
 
   const resetFilters = () => {
     setLevelFilter(new Set());
     setClassFilter(new Set());
     setSchoolFilter(new Set());
+    setPreparedFilter(false);
   };
 
   function fillLevelButtons(){
@@ -110,6 +113,19 @@ export default function LevelFilter(props) {
         <p className='filter-label'>Level:</p>
         <div className='filter-level-buttons'>
           {fillLevelButtons()}
+        </div>
+      </div>}
+      {showPrepared && <div className='filter-prepared'>
+        <p className='filter-label'>Prepared:</p>
+        <div className='filter-prepared-buttons'>
+          <button
+            className={`filter-btn ${preparedFilter ? 'active' : ''}`}
+            value='prepared'
+            aria-pressed={preparedFilter}
+            onClick={() => setPreparedFilter(prev => !prev)}
+          >
+            Prepared
+          </button>
         </div>
       </div>}
       <div className='filter-class'>

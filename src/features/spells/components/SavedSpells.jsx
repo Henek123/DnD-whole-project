@@ -54,18 +54,23 @@ export default function SavedSpells(props) {
 
   const savedNames = React.useMemo(() => new Set(props.savedSpells), [props.savedSpells]);
   const preparedNames = React.useMemo(() => new Set(props.preparedSpells), [props.preparedSpells]);
+
   const classIndexes = filters.classes.length
     ? new Set((classResults.spells || []).map(spell => spell.index))
     : null;
+
   const schoolIndexes = filters.schools.length
     ? new Set((schoolResults.spells || []).map(spell => spell.index))
     : null;
+
   const matchingSpells = props.spellList.filter(spell =>
     savedNames.has(spell.name) &&
     spell.name.toLowerCase().includes(search) &&
     (!classIndexes || classIndexes.has(spell.index)) &&
-    (!schoolIndexes || schoolIndexes.has(spell.index))
+    (!schoolIndexes || schoolIndexes.has(spell.index)) &&
+    (!filters.prepared || props.preparedSpells.includes(spell.name))
   );
+
   const levels = Array.from({length: 10}, (_, level) => ({
     level,
     title: level === 0 ? 'Cantrips' : `Level ${level}`,
@@ -74,12 +79,13 @@ export default function SavedSpells(props) {
         ? second.name.localeCompare(first.name)
         : first.name.localeCompare(second.name))
   })).filter(group => group.spells.length > 0);
+
   if (sortOption === 'level-desc') levels.reverse();
   const isLoading = props.isLoading || classResults.isLoading || schoolResults.isLoading ||
     (filters.classes.length > 0 && !classResults.spells && !classResults.error) ||
     (filters.schools.length > 0 && !schoolResults.spells && !schoolResults.error);
   const error = props.error || classResults.error || schoolResults.error;
-  const filterCount = filters.classes.length + filters.schools.length;
+  const filterCount = filters.classes.length + filters.schools.length + (filters.prepared ? 1 : 0);
 
   function closeFilters() {
     setFiltersVisible(false);

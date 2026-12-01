@@ -13,7 +13,8 @@
 }
 .filter-level,
 .filter-class,
-.filter-school{
+.filter-school,
+.filter-prepared{
     display: flex;
     flex-direction: column;
     width: 100%;
