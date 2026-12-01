@@ -38,20 +38,20 @@ function getActiveTool(): ToolId | null {
 }
 
 function App() {
-  const [activeTool, setActiveTool] = useState<ToolId | null>(null)
+  const [activeTool, setActiveTool] = useState<ToolId | null>(getActiveTool)
   const [showSavedSpells, setShowSavedSpells] = useState(false)
   const account = useAccount()
   const { theme, setTheme } = useTheme()
 
-useEffect(() => {
-  function syncFromUrl() {
-    setActiveTool(getActiveTool())
-    setShowSavedSpells(false)
-  }
+  useEffect(() => {
+    function syncFromUrl() {
+      setActiveTool(getActiveTool())
+      setShowSavedSpells(false)
+    }
 
-  window.addEventListener('hashchange', syncFromUrl)
-  return () => window.removeEventListener('hashchange', syncFromUrl)
-}, [])
+    window.addEventListener('hashchange', syncFromUrl)
+    return () => window.removeEventListener('hashchange', syncFromUrl)
+  }, [])
 
   return (
     <div className={`tool-screen${activeTool ? ` tool-screen--${activeTool}` : ''}`} data-theme={theme}>
