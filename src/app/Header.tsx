@@ -69,7 +69,10 @@ export default function Header({
           {activeTool === 'monster-list' &&
             <button type="button" className="app-shell-feature-action">Show Saved Monsters</button>}
           {(activeTool === 'spell-list' || activeTool === 'monster-list') &&
-            <a href="#main-container">Return To Top</a>}
+            <button type="button" onClick={() => window.scrollTo({ top: 0 })}>
+              Return To Top
+            </button>
+          }
         </nav>
       </header>
       {(account.firebaseError || account.authError || signOutError) ?

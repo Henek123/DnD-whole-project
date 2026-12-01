@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import useAccount from './useAccount'
 import useTheme from './useTheme'
 import Header from './Header'
@@ -32,17 +32,32 @@ const tools = [
 
 type ToolId = (typeof tools)[number]['id']
 
+function getActiveTool(): ToolId | null {
+  const id = window.location.hash.slice(2) // removes "#/"
+  return tools.find(tool => tool.id === id)?.id ?? null
+}
+
 function App() {
   const [activeTool, setActiveTool] = useState<ToolId | null>(null)
   const [showSavedSpells, setShowSavedSpells] = useState(false)
   const account = useAccount()
   const { theme, setTheme } = useTheme()
 
+useEffect(() => {
+  function syncFromUrl() {
+    setActiveTool(getActiveTool())
+    setShowSavedSpells(false)
+  }
+
+  window.addEventListener('hashchange', syncFromUrl)
+  return () => window.removeEventListener('hashchange', syncFromUrl)
+}, [])
+
   return (
     <div className={`tool-screen${activeTool ? ` tool-screen--${activeTool}` : ''}`} data-theme={theme}>
       <Header
         activeTool={activeTool}
-        onHome={() => { setShowSavedSpells(false); setActiveTool(null) }}
+        onHome={() => { window.location.hash = '/' }}
         theme={theme}
         onToggleTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')}
         account={account}
@@ -72,7 +87,7 @@ function App() {
             className="launcher-card"
             key={tool.id}
             type="button"
-            onClick={() => setActiveTool(tool.id)}
+            onClick={() => { window.location.hash = `/${tool.id}` }}
           >
             <span className="launcher-card-letter" aria-hidden="true">
               {tool.letter}
