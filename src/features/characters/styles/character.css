@@ -89,9 +89,9 @@ input.ability {
   font-weight: 400;
 }
 
-input.saves-bonus, input.skill-bonus {
-  width: 38px;
-  padding: 3px 2px;
+.saves-bonus, .skill-bonus {
+  width: 3.5em;
+  height: 2em;
   text-align: center;
 }
 

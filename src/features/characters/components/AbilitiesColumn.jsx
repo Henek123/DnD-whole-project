@@ -1,5 +1,17 @@
 import { abilities, savingThrows, skills } from "../domain/characterSheet";
 
+function handleAbilityChange(event, onFieldChange, min, max) {
+  const { value } = event.target;
+  if (/^\d+$/.test(value)) {
+    const number = Number(value);
+    if (number < min) event.target.value = String(min);
+    else if (number > max) event.target.value = String(max);
+  } else {
+    event.target.value = 'null';
+  }
+  onFieldChange(event);
+}
+
 function AbilityScores({ values, onFieldChange, abilityBonuses }) {
   return (
     <div className="ability-score flex-col">
@@ -7,7 +19,7 @@ function AbilityScores({ values, onFieldChange, abilityBonuses }) {
         <div className="flex-col-nowrap" key={id}>
           <label htmlFor={id}>{label}</label>
           <p className="ability-bonus" id={bonusId}>{abilityBonuses[bonusId]}</p>
-          <input type="number" id={id} className="ability" defaultValue={values[id] ?? ""} onChange={onFieldChange} />
+          <input type="number" id={id} className="ability" min="0" max="99" defaultValue={values[id] ?? ""} onChange={(event) => handleAbilityChange(event, onFieldChange, 0, 99)} />
         </div>
       ))}
     </div>
@@ -24,7 +36,7 @@ function BonusList({ entries, kind, values, derived, onFieldChange, onBonusChang
         return (
           <div key={id}>
             <input type="checkbox" id={id} className={isSkill ? "skill" : "saves"} checked={Boolean(values[id])} onChange={onFieldChange} />
-            <input type="number" id={bonusId} className={isSkill ? "skill-bonus" : "saves-bonus"} value={derived[bonusId] ?? ""} onChange={onBonusChange} onBlur={onBonusBlur} />
+            <input disabled={true} type="number" id={bonusId} className={isSkill ? "skill-bonus" : "saves-bonus"} value={derived[bonusId] ?? ""} onChange={onBonusChange} onBlur={onBonusBlur} />
             <label htmlFor={id}>{label ?? stat.label}</label>
             {isSkill && <span className="grey"> ({stat.abbreviation})</span>}
           </div>
@@ -40,14 +52,14 @@ export default function AbilitiesColumn({ values, onFieldChange, onBonusChange, 
   return (
     <div className="first-column">
       <div className="flex-row-nowrap">
-        <AbilityScores values={values} onFieldChange={onFieldChange} abilityBonuses={abilityBonuses} />
+        <AbilityScores values={values} onFieldChange={(event) => handleAbilityChange(event, onFieldChange, 0, 99)} abilityBonuses={abilityBonuses} />
         <div className="skill-container">
           <div className="inspiration-container">
-            <input type="number" id="inspiration" className="text-input" defaultValue={values.inspiration ?? ""} onChange={onFieldChange} />
+            <input type="number" id="inspiration" className="text-input" min="0" max="99" defaultValue={values.inspiration ?? ""} onChange={(event) => handleAbilityChange(event, onFieldChange, 0, 99)} />
             <label htmlFor="inspiration">Inspiration</label>
           </div>
           <div className="proficiency-container">
-            <input type="number" id="proficiency" value={values.proficiency ?? ""} onChange={onFieldChange} />
+            <input type="number" id="proficiency" min="0" max="99" value={values.proficiency ?? ""} onChange={(event) => handleAbilityChange(event, onFieldChange, 0, 99)} />
             <label htmlFor="proficiency">Proficiency Bonus</label>
           </div>
           <BonusList entries={savingThrows} kind="save" {...bonusListProps} />
