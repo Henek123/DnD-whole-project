@@ -101,13 +101,18 @@ label {
   text-transform: uppercase;
 }
 
-input:not([type="checkbox"]), textarea {
+input:not([type="checkbox"]), textarea, .feats-and-traits-type {
   min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
   color: var(--color-text-primary);
   background: var(--color-surface-secondary);
+}
+
+.feats-and-traits-type {
+  font: inherit;
+  cursor: pointer;
 }
 
 .char-info input, .second-page-info input, .spellcasting input {
@@ -119,7 +124,7 @@ input:not([type="checkbox"]), textarea {
   background: transparent;
 }
 
-input:not([type="checkbox"]):focus-visible, textarea:focus-visible,
+input:not([type="checkbox"]):focus-visible, textarea:focus-visible, .feats-and-traits-type:focus-visible,
 button:focus-visible, input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
