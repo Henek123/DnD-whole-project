@@ -51,16 +51,16 @@ export default function Main() {
   }, [filtersVisible])
 
   const crFilterActive = crLimits.currentLowerLimit !== 0 || crLimits.currentUpperLimit !== 30
-  const filterCount = Number(crFilterActive) +
-    Number(monsterTypes.length > 0) + Number(monsterSizes.length > 0)
+  const filterCount = 
+    Number(monsterTypes.length) + Number(monsterSizes.length)
 
   const visibleMonsters = monsterList
     .map(item => monsters[item.index])
     .filter(monster => monster &&
       monster.name.toLowerCase().includes(searchBarInput) &&
+      (monster.challenge_rating >= crLimits.currentLowerLimit &&
+        monster.challenge_rating <= crLimits.currentUpperLimit) &&
       (filterCount === 0 ||
-        (crFilterActive && monster.challenge_rating >= crLimits.currentLowerLimit &&
-          monster.challenge_rating <= crLimits.currentUpperLimit) ||
         monsterTypes.includes(monster.type) ||
         monsterSizes.includes(monster.size.toLowerCase())))
     .sort((a, b) => {
@@ -89,7 +89,7 @@ export default function Main() {
             <span>Filters</span>
             <ChevronRight className={`filter-expander${filtersVisible ? '' : ' is-expanded'}`} aria-hidden='true' />
           </button>
-          <p className='filter-count'>{filterCount} Active</p>
+          <p className='filter-count'>{filterCount + crFilterActive} Active</p>
         </div>
         <SearchBar setSearchBarInput={setSearchBarInput} monsterCount={visibleMonsters.length}
           sortOption={sortOption} setSortOption={setSortOption} />
