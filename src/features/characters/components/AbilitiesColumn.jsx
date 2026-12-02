@@ -1,4 +1,5 @@
 import { abilities, savingThrows, skills } from "../domain/characterSheet";
+import { useState } from "react";
 
 function handleAbilityChange(event, onFieldChange, min, max) {
   const { value } = event.target;
@@ -47,8 +48,23 @@ function BonusList({ entries, kind, values, derived, onFieldChange, onBonusChang
   );
 }
 
+function OtherProficiencies({ type, name }) {
+  return (
+    <div className="other-proficiencies flex-row-nowrap">
+      <input type="text" id="other-proficiencies-type" className="text-input other-proficiencies-type" placeholder='Type'/>
+      <input type="text" id="other-proficiencies-type-name" className="text-input other-proficiencies-type-name" placeholder='Name'/>
+    </div>
+  );
+}
+
 export default function AbilitiesColumn({ values, onFieldChange, onBonusChange, onBonusBlur, derived, abilityBonuses }) {
   const bonusListProps = { values, derived, onFieldChange, onBonusChange, onBonusBlur };
+  const [otherProficiencies, setOtherProficiencies] = useState([[null, null]]);
+
+  const otherProficienciesList = otherProficiencies.map(([type, name], index) => (
+    <OtherProficiencies key={index} type={type} name={name} />
+  ));
+
   return (
     <div className="first-column">
       <div className="flex-row-nowrap">
@@ -69,8 +85,13 @@ export default function AbilitiesColumn({ values, onFieldChange, onBonusChange, 
       <div className="wis-passive flex-row-nowrap">
         <input type="text" id="passive-wis" value={derived.passiveWis} readOnly /><label htmlFor="passive-wis">PASSIVE WISDOM (PERCEPTION)</label>
       </div>
-      <div className="other-proficiencies flex-col border-square">
-        <textarea id="other-proficiencies" className="text-input" defaultValue={values["other-proficiencies"] ?? ""} onChange={onFieldChange}></textarea>
+      <div className="other-proficiencies-container flex-col border-square">
+        {otherProficienciesList}
+        {/* <textarea id="other-proficiencies" className="text-input" defaultValue={values["other-proficiencies"] ?? ""} onChange={onFieldChange}></textarea> */}
+        <div className="other-proficiencies-buttons flex-row-nowrap">
+          <button type="button" onClick={() => setOtherProficiencies([...otherProficiencies, [null, null]])}>Add</button>
+          <button type="button" onClick={() => setOtherProficiencies(otherProficiencies.length > 1 ? otherProficiencies.slice(0, -1) : otherProficiencies )}>Remove</button>
+        </div>
         <p>OTHER PROFICIENCIES &amp; LANGUAGES</p>
       </div>
     </div>

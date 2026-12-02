@@ -93,6 +93,8 @@ input.ability {
   width: 3.5em;
   height: 2em;
   text-align: center;
+  background: var(--color-accent-subtle) !important;
+  color: var(--color-primary) !important;
 }
 
 .description {
@@ -109,8 +111,13 @@ input.ability {
   margin-top: 12px;
 }
 
-.other-proficiencies, .features {
+.other-proficiencies-container, .features-container {
   margin-top: 12px;
+}
+
+.other-proficiencies {
+  gap: 6px;
+  margin-top: 6px;
 }
 
 .second-column {
@@ -254,6 +261,28 @@ input.ability {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.other-proficiencies-buttons {
+  margin-top: 8px;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.other-proficiencies-buttons button {
+  padding: 4px 8px !important;
+  font-size: 0.6rem !important;
+  min-height: 2.5em !important;
+  width: 30% !important;
+}
+
+.other-proficiencies-type {
+  width: 25%;
+}
+
+.other-proficiencies-type-name {
+  width: 75%;
 }
 
 @media (max-width: 760px) {

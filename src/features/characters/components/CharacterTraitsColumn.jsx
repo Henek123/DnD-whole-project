@@ -19,7 +19,7 @@ export default function CharacterTraitsColumn({ values, onFieldChange }) {
                      <p>FLAWS</p>
                    </div>
                  </div>
-                 <div className="features flex-col border-square">
+                 <div className="features-container flex-col border-square">
                    <textarea id="features" className="text-input" defaultValue={values["features"] ?? ""} onChange={onFieldChange}></textarea>
                    <p>FEATURES & TRAITS</p>
                  </div>
