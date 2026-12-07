@@ -15,7 +15,7 @@ export default function LevelFilter(props) {
   const [classFilter, setClassFilter] = React.useState(new Set());
   const [schoolFilter, setSchoolFilter] = React.useState(new Set());
   const [preparedFilter, setPreparedFilter] = React.useState(false);
-  const {handleClick, onClose, showLevel = true, showPrepared = true} = props;
+  const {handleClick, onClose, showLevel = true, showPrepared} = props;
 
   const levels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
   const classes = ['bard', 'cleric', 'druid', 'paladin', 'sorcerer', 'warlock', 'wizard'];

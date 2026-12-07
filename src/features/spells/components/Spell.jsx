@@ -6,10 +6,58 @@ import { Bookmark, Check, ChevronDown } from 'lucide-react';
 
 const diceRollRegex = /(\b\d+d\d+\b)/gi;
 
+const componentTooltips = {
+    V: {
+        title: 'Verbal (V)',
+        paragraphs: [
+            'Most spells require the chanting of mystic words. The words themselves aren’t the source of the spell’s power; rather, the particular combination of sounds, with specific pitch and resonance, sets the threads of magic in motion. Thus, a character who is gagged or in an area of silence, such as one created by the silence spell, can’t cast a spell with a verbal component.'
+        ]
+    },
+    S: {
+        title: 'Somatic (S)',
+        paragraphs: [
+            'Spellcasting gestures might include a forceful gesticulation or an intricate set of gestures. If a spell requires a somatic component, the caster must have free use of at least one hand to perform these gestures.'
+        ]
+    },
+    M: {
+        title: 'Material (M)',
+        paragraphs: [
+            'Casting some spells requires particular objects, specified in parentheses in the component entry. A character can use a component pouch or a spellcasting focus (found in “Equipment”) in place of the components specified for a spell. But if a cost is indicated for a component, a character must have that specific component before he or she can cast the spell.',
+            'If a spell states that a material component is consumed by the spell, the caster must provide this component for each casting of the spell.',
+            'A spellcaster must have a hand free to access their spell’s material components—or to hold a spellcasting focus—but it can be the same hand that he or she uses to perform somatic components.'
+        ]
+    }
+};
+
 function formatDescription(text) {
     return text.split(diceRollRegex).map((part, index) =>
         index % 2 === 1 ? <b key={index}>{part}</b> : part
     );
+}
+
+function renderComponents(components, detailsId) {
+    return components.map((item, index) => {
+        const tooltip = componentTooltips[item];
+        const tooltipId = `${detailsId}-component-${index}`;
+        return <React.Fragment key={`${item}-${index}`}>
+            {tooltip ? <span
+                className='component-tooltip-trigger'
+                tabIndex={0}
+                aria-describedby={tooltipId}
+            >
+                {item}
+                <span id={tooltipId} className='component-tooltip' role='tooltip'>
+                    <b>{tooltip.title}</b>
+                    {tooltip.paragraphs.map((paragraph, paragraphIndex) =>
+                        <span className='component-tooltip-paragraph' key={paragraphIndex}>
+                            {paragraph}
+                        </span>
+                    )}
+                </span>
+            </span> : item}
+            {index === components.length - 1 ? '.' : ', '}
+        </React.Fragment>;
+    });
 }
 
 export default function Spell(props){
@@ -173,8 +221,8 @@ export default function Spell(props){
                     </div>
                     {spell && <>
                         <hr className='spell-card-subheader-divider'/>
-                        <div className='spell-card-subheader-bottom'>
-                            <p><b>Casting Time:</b>
+                        <div className={`${spell.casting_time && spell.casting_time.length > 50 ? 'spell-card-subheader-bottom-long-text' : 'spell-card-subheader-bottom'}`}>
+                            <p className={`${spell.casting_time && spell.casting_time.length > 50 ? 'cast-time-long' : ''}`}><b>Casting Time:</b>
                                 <br/> {spell.casting_time}.
                             </p>
                             <p><b>Range:</b>
@@ -201,9 +249,7 @@ export default function Spell(props){
                     {spell && <>
                         <hr style={{margin: '1em 0'}} />
 
-                        {spell.components ? <p><b>Components:</b> {spell.components.map((item, index) =>
-                            `${item}${index === spell.components.length - 1 ? '.' : ', '}`
-                        )}</p> :
+                        {spell.components ? <p><b>Components:</b> {renderComponents(spell.components, detailsId)}</p> :
                         <p><b>Components:</b> None</p>}
                         <p><b>Materials:</b> {spell.material ? spell.material : 'None.'}</p>
                         {spell.classes && <p style={{marginBottom: '1.5em'}}><b>Classes:</b> {spell.classes.map((item, index) =>

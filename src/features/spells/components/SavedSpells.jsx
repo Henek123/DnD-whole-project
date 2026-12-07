@@ -123,7 +123,7 @@ export default function SavedSpells(props) {
           {filtersVisible && <div className='filter-overlay' onClick={closeFilters} />}
           <aside id='saved-spell-filters' className={`filter-sidebar${filtersVisible ? ' filter-visible' : ''}`}
             aria-label='Saved spell filters' hidden={!filtersVisible}>
-            <Filter handleClick={setFilters} showLevel={false} onClose={closeFilters} />
+            <Filter handleClick={setFilters} showLevel={false} onClose={closeFilters} showPrepared={true} />
           </aside>
 
           <div className='saved-results' aria-live='polite'>

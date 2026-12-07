@@ -81,6 +81,28 @@ test('bolds dice notation in spell descriptions', () => {
   expect(screen.getByText('1d6').tagName).toBe('B');
 });
 
+test('shows accessible tooltips for verbal, somatic, and material components', () => {
+  getCachedSpell.mockReturnValue({
+    name: 'Fireball',
+    level: 3,
+    school: {name: 'Evocation'},
+    components: ['V', 'S', 'M']
+  });
+
+  renderSpell();
+  fireEvent.click(screen.getByRole('button', {name: 'Show spell details'}));
+
+  const verbalTrigger = screen.getByText('V', {selector: '.component-tooltip-trigger'});
+  fireEvent.focus(verbalTrigger);
+  expect(verbalTrigger).toHaveFocus();
+  expect(document.getElementById(verbalTrigger.getAttribute('aria-describedby'))).toBeVisible();
+  expect(screen.getByText('Verbal (V)')).toBeInTheDocument();
+  expect(screen.getByText(/Most spells require the chanting of mystic words/)).toBeInTheDocument();
+  expect(screen.getByText('Somatic (S)')).toBeInTheDocument();
+  expect(screen.getByText('Material (M)')).toBeInTheDocument();
+  expect(screen.getByText(/must provide this component for each casting of the spell/)).toBeInTheDocument();
+});
+
 test('uses unique detail panel IDs when the same spell is rendered twice', () => {
   getCachedSpell.mockReturnValue({name: 'Fireball', level: 3});
   renderSpell();
