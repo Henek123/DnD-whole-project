@@ -187,7 +187,7 @@ function App({
                 }
               }}
             >
-              {loadedUserUID !== userUID ? "Retry loading" : "Retry saving"}
+              {!isUserDataLoaded ? "Retry loading" : "Retry saving"}
             </button>
           )}
         </p>
