@@ -1,0 +1,2 @@
+# WIP schema is currently untracked; remove this when it is ready to join the project.
+src/features/characters/domain/characterSchema.ts
