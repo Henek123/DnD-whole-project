@@ -109,7 +109,7 @@ test("shows accessible tooltips for verbal, somatic, and material components", (
   const verbalTrigger = screen.getByText("V", {
     selector: ".component-tooltip-trigger",
   });
-  fireEvent.focus(verbalTrigger);
+  verbalTrigger.focus();
   expect(verbalTrigger).toHaveFocus();
   expect(
     document.getElementById(verbalTrigger.getAttribute("aria-describedby")),

@@ -21,6 +21,7 @@ test("allows multiple level selections", () => {
     levels: [0, 3],
     classes: [],
     schools: [],
+    prepared: false,
   });
 });
 
@@ -37,5 +38,6 @@ test("allows multiple class selections", () => {
     levels: [],
     classes: ["wizard", "cleric"],
     schools: [],
+    prepared: false,
   });
 });

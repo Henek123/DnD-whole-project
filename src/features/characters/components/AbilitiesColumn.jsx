@@ -3,7 +3,7 @@ import { useState } from "react";
 
 function handleAbilityChange(event, onFieldChange, min, max) {
   const { value } = event.target;
-  if (/^\d+$/.test(value)) {
+  if (/^-?\d+$/.test(value)) {
     const number = Number(value);
     if (number < min) event.target.value = String(min);
     else if (number > max) event.target.value = String(max);

@@ -124,7 +124,7 @@ test("sorts monsters and clears active filters", async () => {
   expect(within(region).getByText("Alpha")).toBeInTheDocument();
 });
 
-test("combines active filter groups as a union and narrows it with search", async () => {
+test("combines type and size filters, then narrows by CR and search", async () => {
   const list = [
     {
       index: "a",
@@ -181,9 +181,13 @@ test("combines active filter groups as a union and narrows it with search", asyn
     target: { value: "8" },
   });
   expect(screen.getByText("3 Active")).toBeInTheDocument();
+  expect(within(region).queryByText("Gamma")).not.toBeInTheDocument();
+  expect(screen.getByText("Showing 0 monsters")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("checkbox", { name: "Medium" }));
   expect(within(region).getByText("Gamma")).toBeInTheDocument();
   expect(within(region).queryByText("Delta")).not.toBeInTheDocument();
-  expect(screen.getByText("Showing 3 monsters")).toBeInTheDocument();
+  expect(screen.getByText("Showing 1 monsters")).toBeInTheDocument();
 
   fireEvent.change(screen.getByRole("textbox", { name: "Search monsters" }), {
     target: { value: "gamma" },
@@ -306,7 +310,7 @@ test("selects and deselects multiple types and sizes independently", async () =>
   expect(within(region).queryByText("Gamma")).not.toBeInTheDocument();
   fireEvent.click(medium);
   fireEvent.click(huge);
-  expect(screen.getByText("2 Active")).toBeInTheDocument();
+  expect(screen.getByText("4 Active")).toBeInTheDocument();
   expect(screen.getByText("Showing 4 monsters")).toBeInTheDocument();
   fireEvent.click(dragon);
   fireEvent.click(medium);
