@@ -1,12 +1,12 @@
-footer{
-    width: 100%;
-    background-color: rgb(50, 59, 76);
-    color: var(--header-text);
-    height: var(--footer-height);
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+footer {
+  width: 100%;
+  background-color: rgb(50, 59, 76);
+  color: var(--header-text);
+  height: var(--footer-height);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
-.signature{
-    margin-right: var(--spacing-lg);
+.signature {
+  margin-right: var(--spacing-lg);
 }

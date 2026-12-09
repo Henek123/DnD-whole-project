@@ -7,12 +7,23 @@ function Cantrips({ values, onFieldChange }) {
   return (
     <div className="cantrips border-grey">
       <div className="flex-row-nowrap">
-        <div className="spell-level"><p>0</p></div>
-        <div className="cantrips-border"><p>Cantrips</p></div>
+        <div className="spell-level">
+          <p>0</p>
+        </div>
+        <div className="cantrips-border">
+          <p>Cantrips</p>
+        </div>
       </div>
       {Array.from({ length: cantripCount }, (_, index) => (
         <div className="flex-row-nowrap center" key={index}>
-          <input type="text" id={`cantrip-${index}`} className="cantrip" aria-label={`Cantrip ${index + 1}`} defaultValue={values[`cantrip-${index}`] ?? ""} onChange={onFieldChange} />
+          <input
+            type="text"
+            id={`cantrip-${index}`}
+            className="cantrip"
+            aria-label={`Cantrip ${index + 1}`}
+            defaultValue={values[`cantrip-${index}`] ?? ""}
+            onChange={onFieldChange}
+          />
         </div>
       ))}
     </div>
@@ -50,14 +61,40 @@ function SpellCircle({ level, values, onFieldChange }) {
   return (
     <div className={`circle-${level} flex-col-nowrap border-grey`}>
       <div className="slot-labels full-width">
-        <div className="spell-level-desc"><p className="grey">Level</p></div>
-        <div className="total-slots-desc"><p className="grey">Slots Total</p></div>
-        <div className="expended-slots-desc"><p className="grey">Slots Expended</p></div>
+        <div className="spell-level-desc">
+          <p className="grey">Level</p>
+        </div>
+        <div className="total-slots-desc">
+          <p className="grey">Slots Total</p>
+        </div>
+        <div className="expended-slots-desc">
+          <p className="grey">Slots Expended</p>
+        </div>
       </div>
       <div className="flex-row-nowrap circle-detail">
-        <div className="spell-level"><p>{level}</p></div>
-        <div className="total-slots"><input type="number" id={`slots-total-${level}`} className="slots-total" aria-label={`Level ${level} slots total`} defaultValue={values[`slots-total-${level}`] ?? ""} onChange={onFieldChange} /></div>
-        <div className="expended-slots"><input type="number" id={`slots-expended-${level}`} className="slots-expended" aria-label={`Level ${level} slots expended`} defaultValue={values[`slots-expended-${level}`] ?? ""} onChange={onFieldChange} /></div>
+        <div className="spell-level">
+          <p>{level}</p>
+        </div>
+        <div className="total-slots">
+          <input
+            type="number"
+            id={`slots-total-${level}`}
+            className="slots-total"
+            aria-label={`Level ${level} slots total`}
+            defaultValue={values[`slots-total-${level}`] ?? ""}
+            onChange={onFieldChange}
+          />
+        </div>
+        <div className="expended-slots">
+          <input
+            type="number"
+            id={`slots-expended-${level}`}
+            className="slots-expended"
+            aria-label={`Level ${level} slots expended`}
+            defaultValue={values[`slots-expended-${level}`] ?? ""}
+            onChange={onFieldChange}
+          />
+        </div>
       </div>
       <SpellEntries
         level={level}
@@ -123,17 +160,35 @@ export default function SpellcastingPage({ values, onFieldChange }) {
       <div className="container flex-row-nowrap">
         <div className="sixth-column flex-col-nowrap">
           <Cantrips values={values} onFieldChange={onFieldChange} />
-          <SpellCircle level={1} values={values} onFieldChange={onFieldChange} />
-          <SpellCircle level={2} values={values} onFieldChange={onFieldChange} />
+          <SpellCircle
+            level={1}
+            values={values}
+            onFieldChange={onFieldChange}
+          />
+          <SpellCircle
+            level={2}
+            values={values}
+            onFieldChange={onFieldChange}
+          />
         </div>
         <div className="seventh-column flex-col-nowrap">
           {[3, 4, 5].map((level) => (
-            <SpellCircle key={level} level={level} values={values} onFieldChange={onFieldChange} />
+            <SpellCircle
+              key={level}
+              level={level}
+              values={values}
+              onFieldChange={onFieldChange}
+            />
           ))}
         </div>
         <div className="eighth-column flex-col-nowrap">
           {[6, 7, 8, 9].map((level) => (
-            <SpellCircle key={level} level={level} values={values} onFieldChange={onFieldChange} />
+            <SpellCircle
+              key={level}
+              level={level}
+              values={values}
+              onFieldChange={onFieldChange}
+            />
           ))}
         </div>
       </div>

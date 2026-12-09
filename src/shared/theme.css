@@ -26,8 +26,8 @@
   --spacing-lg: 20px;
 }
 
-.tool-screen[data-theme='dark'],
-.tool-screen [data-theme='dark'] {
+.tool-screen[data-theme="dark"],
+.tool-screen [data-theme="dark"] {
   --color-primary: #bba5f0;
   --color-primary-hover: #d0bff8;
   --color-accent-subtle: #382b55;

@@ -4,7 +4,14 @@ import CombatColumn from "./CombatColumn";
 import CharacterTraitsColumn from "./CharacterTraitsColumn";
 import "../styles/character.css";
 
-export default function FirstPage({ values, onFieldChange, onBonusChange, onBonusBlur, derived, abilityBonuses }) {
+export default function FirstPage({
+  values,
+  onFieldChange,
+  onBonusChange,
+  onBonusBlur,
+  derived,
+  abilityBonuses,
+}) {
   return (
     <section className="first-page">
       <div className="page-heading">
@@ -13,7 +20,14 @@ export default function FirstPage({ values, onFieldChange, onBonusChange, onBonu
       </div>
       <CharacterHeader values={values} onFieldChange={onFieldChange} />
       <div className="container main-stats">
-        <AbilitiesColumn values={values} onFieldChange={onFieldChange} onBonusChange={onBonusChange} onBonusBlur={onBonusBlur} derived={derived} abilityBonuses={abilityBonuses} />
+        <AbilitiesColumn
+          values={values}
+          onFieldChange={onFieldChange}
+          onBonusChange={onBonusChange}
+          onBonusBlur={onBonusBlur}
+          derived={derived}
+          abilityBonuses={abilityBonuses}
+        />
         <CombatColumn values={values} onFieldChange={onFieldChange} />
         <CharacterTraitsColumn values={values} onFieldChange={onFieldChange} />
       </div>

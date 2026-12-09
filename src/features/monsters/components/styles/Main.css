@@ -1,7 +1,7 @@
 .main {
   display: grid;
   grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
-  grid-template-areas: 'controls controls' 'sidebar monsters';
+  grid-template-areas: "controls controls" "sidebar monsters";
   gap: 16px 24px;
   align-items: start;
   align-content: start;
@@ -60,9 +60,18 @@
   min-width: 0;
 }
 
-.filter-sidebar[hidden] { display: none; }
-.filter-overlay { display: none; }
-.filters-header { display: flex; align-items: center; align-self: start; gap: 8px; }
+.filter-sidebar[hidden] {
+  display: none;
+}
+.filter-overlay {
+  display: none;
+}
+.filters-header {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 8px;
+}
 .filter-count {
   padding: 0.2em 0.5em;
   border: 1px solid var(--color-border);
@@ -72,13 +81,20 @@
   font-size: 0.8em;
   font-weight: 600;
 }
-.filter-expander { transition: transform 500ms ease; }
-.filter-expander.is-expanded { transform: rotate(180deg); }
+.filter-expander {
+  transition: transform 500ms ease;
+}
+.filter-expander.is-expanded {
+  transform: rotate(180deg);
+}
 
 .monster-list {
   grid-area: monsters;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(300px, (100% - 2em) / 3)), 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(300px, (100% - 2em) / 3)), 1fr)
+  );
   gap: 1em;
   align-items: start;
 }
@@ -89,7 +105,9 @@
   color: var(--color-text-secondary);
 }
 
-.monster-loading-status:empty { display: none; }
+.monster-loading-status:empty {
+  display: none;
+}
 .no-results {
   grid-column: 1 / -1;
   justify-self: center;
@@ -105,13 +123,15 @@
 }
 
 @media (max-width: 760px) {
-  .main, .main.filters-collapsed {
+  .main,
+  .main.filters-collapsed {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'controls' 'monsters';
+    grid-template-areas: "controls" "monsters";
     padding: calc(var(--header-height) + 130px) 16px 16px;
     column-gap: 0;
   }
-  .monster-controls, .filters-collapsed .monster-controls {
+  .monster-controls,
+  .filters-collapsed .monster-controls {
     position: fixed;
     top: var(--header-height);
     left: 0;
@@ -128,10 +148,20 @@
     z-index: 20;
     background: rgba(0, 0, 0, 0.5);
   }
-  .filters-header { flex-direction: column; align-items: flex-start; align-self: stretch; }
-  .filter-count { margin-top: 1em; }
-  .filter-expander { transform: rotate(-90deg); }
-  .filter-expander.is-expanded { transform: rotate(90deg); }
+  .filters-header {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+  }
+  .filter-count {
+    margin-top: 1em;
+  }
+  .filter-expander {
+    transform: rotate(-90deg);
+  }
+  .filter-expander.is-expanded {
+    transform: rotate(90deg);
+  }
   .filter-sidebar.filter-visible {
     position: fixed;
     inset: auto 0 0;
@@ -144,7 +174,17 @@
     border-radius: 20px 20px 0 0;
     box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
   }
-  @media (prefers-reduced-motion: reduce) { .filter-expander { transition: none; } }
-  .monster-list { grid-template-columns: minmax(0, 1fr); }
-  .monster-card { width: 100%; max-width: 500px; justify-self: center; }
+  @media (prefers-reduced-motion: reduce) {
+    .filter-expander {
+      transition: none;
+    }
+  }
+  .monster-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .monster-card {
+    width: 100%;
+    max-width: 500px;
+    justify-self: center;
+  }
 }

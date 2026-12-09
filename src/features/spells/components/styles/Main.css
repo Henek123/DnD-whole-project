@@ -1,253 +1,257 @@
-.container{
-    padding: calc(var(--header-height) + 20px) 24px 24px;
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-        "controls controls"
-        "sidebar spells";
-    column-gap: 24px;
-    row-gap: 16px;
-    align-items: start;
-    background-color: var(--color-bg);
-    align-content: flex-start;
-    min-height: calc(100vh - var(--footer-height));
-    transition: grid-template-columns 400ms ease, column-gap 400ms ease;
+.container {
+  padding: calc(var(--header-height) + 20px) 24px 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "controls controls"
+    "sidebar spells";
+  column-gap: 24px;
+  row-gap: 16px;
+  align-items: start;
+  background-color: var(--color-bg);
+  align-content: flex-start;
+  min-height: calc(100vh - var(--footer-height));
+  transition:
+    grid-template-columns 400ms ease,
+    column-gap 400ms ease;
 }
-.filters-collapsed{
-    grid-template-columns: minmax(0, 0px) minmax(0, 1fr);
-    column-gap: 0;
+.filters-collapsed {
+  grid-template-columns: minmax(0, 0px) minmax(0, 1fr);
+  column-gap: 0;
 }
-.spell-controls{
-    grid-area: controls;
-    display: grid;
-    position: sticky;
-    top: var(--header-height);
-    z-index: 15;
-    grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
-    grid-template-areas: "toggle search";
-    column-gap: 24px;
-    padding: 8px 0;
-    background-color: var(--color-bg);
+.spell-controls {
+  grid-area: controls;
+  display: grid;
+  position: sticky;
+  top: var(--header-height);
+  z-index: 15;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  grid-template-areas: "toggle search";
+  column-gap: 24px;
+  padding: 8px 0;
+  background-color: var(--color-bg);
 }
-.filters-collapsed .spell-controls{
-    grid-template-columns: max-content minmax(0, 1fr);
+.filters-collapsed .spell-controls {
+  grid-template-columns: max-content minmax(0, 1fr);
 }
-.filter-toggle{
-    display:flex;
-    justify-content: space-between;
-    align-self: flex-start;
-    justify-self: start;
-    padding: 0.5em;
-    border: 2px solid var(--color-border);
-    border-radius: 10px;
-    background-color: var(--color-surface);
-    color: var(--color-text-primary);
-    cursor: pointer;
-    font: inherit;
-    transition: all 200ms ease;
-    font-weight: 600;
+.filter-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-self: flex-start;
+  justify-self: start;
+  padding: 0.5em;
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font: inherit;
+  transition: all 200ms ease;
+  font-weight: 600;
 }
 .filter-toggle:hover,
-.filter-toggle:focus-visible{
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+.filter-toggle:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
-.filter-sidebar{
-    grid-area: sidebar;
-    position: sticky;
-    top: calc(var(--header-height) + 116px);
-    align-self: start;
-    min-width: 0;
-    width: 100%;
-    box-sizing: border-box;
-    max-height: calc(100vh - var(--header-height) - 132px);
-    overflow-y: auto;
-    overflow-x: hidden;
+.filter-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: calc(var(--header-height) + 116px);
+  align-self: start;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: calc(100vh - var(--header-height) - 132px);
+  overflow-y: auto;
+  overflow-x: hidden;
 }
-.filter-sidebar[hidden]{
-    display: none;
+.filter-sidebar[hidden] {
+  display: none;
 }
 .spell-list,
-.saved-level-content{
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(300px, (100% - 2em) / 3)), 1fr));
+.saved-level-content {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(300px, (100% - 2em) / 3)), 1fr)
+  );
 }
-.spell-list{
-    grid-area: spells;
-    display: grid;
-    gap: 1em;
-    align-items: flex-start;
-    background-color: var(--color-bg);
-    align-content: flex-start;
-    min-height: calc(100vh - var(--footer-height));
+.spell-list {
+  grid-area: spells;
+  display: grid;
+  gap: 1em;
+  align-items: flex-start;
+  background-color: var(--color-bg);
+  align-content: flex-start;
+  min-height: calc(100vh - var(--footer-height));
 }
 .spell-list > .spell-card,
-.saved-level-content > .spell-card{
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
+.saved-level-content > .spell-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
 }
-.spell-list > :not(.spell-card){
-    grid-column: 1 / -1;
-    justify-self: center;
+.spell-list > :not(.spell-card) {
+  grid-column: 1 / -1;
+  justify-self: center;
 }
-.search-section{
-    grid-area: search;
+.search-section {
+  grid-area: search;
 }
-body{
-    background-color: var(--color-bg);
+body {
+  background-color: var(--color-bg);
 }
-.no-results{
-    text-align: center;
-    margin-top: 2rem;
-    color: var(--color-text-primary);
+.no-results {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--color-text-primary);
 }
 .filter-toggle .expander-icon {
-    transition: transform 500ms ease;
+  transition: transform 500ms ease;
 }
 .filter-toggle .expander-icon.is-expanded {
-    transform: rotate(180deg);
-    transition: transform 500ms ease-in-out;
+  transform: rotate(180deg);
+  transition: transform 500ms ease-in-out;
 }
-@media (prefers-reduced-motion: reduce){
-    .container,
-    .filter-toggle .expander-icon,
-    .filter-toggle .expander-icon.is-expanded{
-        transition: none;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .filter-toggle .expander-icon,
+  .filter-toggle .expander-icon.is-expanded {
+    transition: none;
+  }
 }
-.filters-header{
-    grid-area: toggle;
-    display: flex;
-    align-self: start;
-    align-items: center;
-    gap: 8px;
+.filters-header {
+  grid-area: toggle;
+  display: flex;
+  align-self: start;
+  align-items: center;
+  gap: 8px;
 }
-.filter-count{
-    margin: 0;
-    font-size: 0.8em;
-    background-color: var(--color-accent-subtle);
-    padding: 0.2em 0.5em;
-    border-radius: 0.5em;
-    border: 1px solid var(--color-border);
-    color: var(--color-primary);
-    font-weight: 600;
+.filter-count {
+  margin: 0;
+  font-size: 0.8em;
+  background-color: var(--color-accent-subtle);
+  padding: 0.2em 0.5em;
+  border-radius: 0.5em;
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
-.filter-overlay{
+.filter-overlay {
+  display: none;
+}
+
+@media screen and (max-width: 760px) {
+  .filter-toggle .expander-icon {
+    transform: rotate(-90deg);
+  }
+  .filter-toggle .expander-icon.is-expanded {
+    transform: rotate(90deg);
+  }
+  .filters-header {
+    flex-direction: column;
+    align-self: stretch;
+    align-items: flex-start;
+  }
+  .filter-count {
+    margin-top: 1em;
+  }
+  .container,
+  .filters-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "controls"
+      "spells";
+    column-gap: 0;
+    padding: 0 16px 16px;
+  }
+  .spell-controls {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas: "toggle search";
+    column-gap: 12px;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: var(--color-bg);
+    padding: 16px;
+    z-index: 15;
+    border-bottom: 1px solid var(--color-border);
+    box-sizing: border-box;
+  }
+  .container {
+    padding-top: calc(var(--header-height) + 130px);
+  }
+  .filter-sidebar {
+    grid-area: unset;
+    position: static;
+    max-height: none;
+    overflow: visible;
     display: none;
-}
-
-@media screen and (max-width: 760px){
-    .filter-toggle .expander-icon{
-        transform: rotate(-90deg);
+    z-index: 999999;
+  }
+  .filter-sidebar.filter-visible {
+    display: block;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 80vh;
+    max-height: 80dvh;
+    z-index: 30;
+    background-color: var(--color-surface);
+    border-radius: 20px 20px 0 0;
+    border: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
+    animation: slideInUp 300ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .filter-sidebar.filter-visible {
+      animation: none;
     }
-    .filter-toggle .expander-icon.is-expanded{
-        transform: rotate(90deg);
+  }
+  @keyframes slideInUp {
+    from {
+      transform: translateY(100%);
     }
-    .filters-header{
-        flex-direction: column;
-        align-self: stretch;
-        align-items: flex-start;
+    to {
+      transform: translateY(0);
     }
-    .filter-count{
-        margin-top: 1em;
-    }
-    .container,
-    .filters-collapsed{
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto;
-        grid-template-areas:
-            "controls"
-            "spells";
-        column-gap: 0;
-        padding: 0 16px 16px;
-    }
-    .spell-controls{
-        grid-template-columns: max-content minmax(0, 1fr);
-        grid-template-areas:
-            "toggle search";
-        column-gap: 12px;
-        position: fixed;
-        top: var(--header-height);
-        left: 0;
-        right: 0;
-        width: 100%;
-        background-color: var(--color-bg);
-        padding: 16px;
-        z-index: 15;
-        border-bottom: 1px solid var(--color-border);
-        box-sizing: border-box;
-    }
-    .container{
-        padding-top: calc(var(--header-height) + 130px);
-    }
-    .filter-sidebar{
-        grid-area: unset;
-        position: static;
-        max-height: none;
-        overflow: visible;
-        display: none;
-        z-index: 999999;
-    }
-    .filter-sidebar.filter-visible{
-        display: block;
-        position: fixed;
-        top: auto;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        max-height: 80vh;
-        max-height: 80dvh;
-        z-index: 30;
-        background-color: var(--color-surface);
-        border-radius: 20px 20px 0 0;
-        border: none;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        box-sizing: border-box;
-        padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
-        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
-        animation: slideInUp 300ms ease-out;
-    }
-    @media (prefers-reduced-motion: reduce){
-        .filter-sidebar.filter-visible{
-            animation: none;
-        }
-    }
-    @keyframes slideInUp {
-        from {
-            transform: translateY(100%);
-        }
-        to {
-            transform: translateY(0);
-        }
-    }
-    .filter-overlay{
-        display: block;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        z-index: 20;
-    }
-    .filters-collapsed{
-        grid-template-areas:
-            "controls"
-            "spells";
-    }
-    .spell-list,
-    .saved-level-content{
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .spell-list > .spell-card,
-    .saved-level-content > .spell-card{
-        max-width: 500px;
-        justify-self: center;
-    }
+  }
+  .filter-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 20;
+  }
+  .filters-collapsed {
+    grid-template-areas:
+      "controls"
+      "spells";
+  }
+  .spell-list,
+  .saved-level-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spell-list > .spell-card,
+  .saved-level-content > .spell-card {
+    max-width: 500px;
+    justify-self: center;
+  }
 }

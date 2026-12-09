@@ -15,14 +15,22 @@ const tabs = [
 ];
 
 function App({ theme }) {
-  const { values, derived, abilityBonuses, handleFieldChange, handleBonusChange, handleBonusBlur } = useCharacterSheet();
+  const {
+    values,
+    derived,
+    abilityBonuses,
+    handleFieldChange,
+    handleBonusChange,
+    handleBonusBlur,
+  } = useCharacterSheet();
   const [activeTab, setActiveTab] = useState("character");
   const tabRefs = useRef([]);
 
   function handleTabKeyDown(event, index) {
     let nextIndex;
     if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") nextIndex = (index + tabs.length - 1) % tabs.length;
+    else if (event.key === "ArrowLeft")
+      nextIndex = (index + tabs.length - 1) % tabs.length;
     else if (event.key === "Home") nextIndex = 0;
     else if (event.key === "End") nextIndex = tabs.length - 1;
     else return;
@@ -35,11 +43,17 @@ function App({ theme }) {
   return (
     <div className="app" data-theme={theme}>
       <main>
-        <div className="sheet-tabs" role="tablist" aria-label="Character sheet pages">
+        <div
+          className="sheet-tabs"
+          role="tablist"
+          aria-label="Character sheet pages"
+        >
           {tabs.map((tab, index) => (
             <button
               key={tab.id}
-              ref={(element) => { tabRefs.current[index] = element; }}
+              ref={(element) => {
+                tabRefs.current[index] = element;
+              }}
               type="button"
               role="tab"
               id={`tab-${tab.id}`}
@@ -53,7 +67,12 @@ function App({ theme }) {
             </button>
           ))}
         </div>
-        <div role="tabpanel" id="panel-character" aria-labelledby="tab-character" hidden={activeTab !== "character"}>
+        <div
+          role="tabpanel"
+          id="panel-character"
+          aria-labelledby="tab-character"
+          hidden={activeTab !== "character"}
+        >
           <FirstPage
             values={values}
             onFieldChange={handleFieldChange}
@@ -63,10 +82,23 @@ function App({ theme }) {
             abilityBonuses={abilityBonuses}
           />
         </div>
-        <div role="tabpanel" id="panel-details" aria-labelledby="tab-details" hidden={activeTab !== "details"}>
-          <CharacterDetailsPage values={values} onFieldChange={handleFieldChange} />
+        <div
+          role="tabpanel"
+          id="panel-details"
+          aria-labelledby="tab-details"
+          hidden={activeTab !== "details"}
+        >
+          <CharacterDetailsPage
+            values={values}
+            onFieldChange={handleFieldChange}
+          />
         </div>
-        <div role="tabpanel" id="panel-spellcasting" aria-labelledby="tab-spellcasting" hidden={activeTab !== "spellcasting"}>
+        <div
+          role="tabpanel"
+          id="panel-spellcasting"
+          aria-labelledby="tab-spellcasting"
+          hidden={activeTab !== "spellcasting"}
+        >
           <SpellcastingPage values={values} onFieldChange={handleFieldChange} />
         </div>
       </main>

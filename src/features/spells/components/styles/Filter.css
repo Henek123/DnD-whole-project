@@ -1,182 +1,182 @@
-.filters{
-    margin-top: 0;
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    background-color: var(--color-surface);
-    border-radius: 20px;
-    border: solid 2px var(--color-border);
-    padding: 14px;
-    overflow-x: hidden;
+.filters {
+  margin-top: 0;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  border-radius: 20px;
+  border: solid 2px var(--color-border);
+  padding: 14px;
+  overflow-x: hidden;
 }
 .filter-level,
 .filter-class,
 .filter-school,
-.filter-prepared{
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    box-sizing: border-box;
-    background-color: var(--color-surface);
-    align-items: flex-start;
-    color: var(--color-text-primary);
-    padding: 18px 0 0;
-    gap: 10px;
-    transition: background-color 200ms ease;
+.filter-prepared {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  align-items: flex-start;
+  color: var(--color-text-primary);
+  padding: 18px 0 0;
+  gap: 10px;
+  transition: background-color 200ms ease;
 }
-.header-filters{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin: 0;
-    padding: 0 0 14px;
-    border-bottom: 1px solid var(--color-border);
-    height: auto;
-    width: 100%;
-    box-sizing: border-box;
+.header-filters {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--color-border);
+  height: auto;
+  width: 100%;
+  box-sizing: border-box;
 }
-.header-filters h3{
-    margin: 0;
+.header-filters h3 {
+  margin: 0;
 }
-.filter-header-actions{
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.filter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.filter-close-btn{
-    display: none;
+.filter-close-btn {
+  display: none;
 }
 .filter-level-buttons,
 .filter-class-buttons,
-.filter-school-buttons{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+.filter-school-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
-.filter-label{
-    font-weight: 600;
-    font-size: 16px;
-    align-self: flex-start;
-    margin: 0;
+.filter-label {
+  font-weight: 600;
+  font-size: 16px;
+  align-self: flex-start;
+  margin: 0;
 }
 .clear-btn,
-.filter-btn{
-    border-radius: 5px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: all 200ms ease;
-    font-size: 14px;
-    min-height: 36px;
-    color: var(--color-text-secondary);
-    background-color: transparent;
-    border: 2px solid var(--color-border);
+.filter-btn {
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 200ms ease;
+  font-size: 14px;
+  min-height: 36px;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: 2px solid var(--color-border);
 }
-.clear-btn{
-    margin: 0;
-    padding: 0 10px;
+.clear-btn {
+  margin: 0;
+  padding: 0 10px;
 }
-.filter-btn{
-    margin: 0;
-    padding: 4px;
+.filter-btn {
+  margin: 0;
+  padding: 4px;
 }
 .clear-btn:hover:not(:disabled),
-.filter-btn:hover:not(:disabled){
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+.filter-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
-.filter-btn.active:not(:disabled){
-    background-color: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
+.filter-btn.active:not(:disabled) {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
 }
-[data-theme='dark'] .filter-btn.active:not(:disabled){
-    color: var(--color-bg);
+[data-theme="dark"] .filter-btn.active:not(:disabled) {
+  color: var(--color-bg);
 }
 .clear-btn:focus-visible,
-.filter-btn:focus-visible{
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+.filter-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 .clear-btn:disabled,
 .clear-btn.disabled,
 .filter-btn:disabled,
-.filter-btn.disabled{
-    opacity: 0.4;
-    cursor: not-allowed;
-    pointer-events: none;
+.filter-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
 }
-.header-filters h3{
-    color: var(--color-text-primary);
+.header-filters h3 {
+  color: var(--color-text-primary);
 }
-@media screen and (max-width: 760px){
-    .filters{
-        border: 0;
-        border-radius: 0;
-        padding: 0;
-        overflow: visible;
-    }
-    .header-filters{
-        margin: 0;
-        padding: 0 0 16px;
-        border-bottom: 1px solid var(--color-border);
-    }
-    .header-filters h3{
-        font-size: 1.15rem;
-    }
-    .filter-header-actions .clear-btn{
-        min-height: 44px;
-        padding: 0 14px;
-    }
-    .filter-close-btn{
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        min-height: 44px;
-        padding: 0;
-        border: 2px solid var(--color-border);
-        border-radius: 5px;
-        background-color: transparent;
-        color: var(--color-text-secondary);
-        cursor: pointer;
-    }
-    .filter-close-btn:hover{
-        border-color: var(--color-primary);
-        color: var(--color-primary);
-    }
-    .filter-close-btn:focus-visible{
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
-    }
-    .filter-label{
-        text-align: left;
-        width: 100%;
-        font-size: 14px;
-    }
-    .filter-level-buttons,
-    .filter-class-buttons,
-    .filter-school-buttons{
-        display: grid;
-        width: 100%;
-        gap: 8px;
-    }
-    .filter-level-buttons,
-    .filter-class-buttons{
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .filter-school-buttons{
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .filter-btn{
-        min-width: 0;
-        min-height: 44px;
-        margin: 0;
-        padding: 8px 4px;
-    }
+@media screen and (max-width: 760px) {
+  .filters {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .header-filters {
+    margin: 0;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header-filters h3 {
+    font-size: 1.15rem;
+  }
+  .filter-header-actions .clear-btn {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .filter-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 2px solid var(--color-border);
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+  }
+  .filter-close-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .filter-close-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .filter-label {
+    text-align: left;
+    width: 100%;
+    font-size: 14px;
+  }
+  .filter-level-buttons,
+  .filter-class-buttons,
+  .filter-school-buttons {
+    display: grid;
+    width: 100%;
+    gap: 8px;
+  }
+  .filter-level-buttons,
+  .filter-class-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .filter-school-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-btn {
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 4px;
+  }
 }

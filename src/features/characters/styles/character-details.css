@@ -4,13 +4,17 @@
   gap: 12px;
 }
 
-.fourth-column, .fifth-column {
+.fourth-column,
+.fifth-column {
   display: grid;
   gap: 12px;
 }
 
-.char-appearance textarea, .char-backstory textarea,
-.additional-features textarea, .treasure textarea, .character-notes textarea {
+.char-appearance textarea,
+.char-backstory textarea,
+.additional-features textarea,
+.treasure textarea,
+.character-notes textarea {
   min-height: 160px;
 }
 
@@ -42,7 +46,8 @@
 }
 
 @media (max-width: 760px) {
-  .second-page-info, .second-page > .container {
+  .second-page-info,
+  .second-page > .container {
     grid-template-columns: minmax(0, 1fr);
   }
 

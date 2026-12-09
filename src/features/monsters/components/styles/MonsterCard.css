@@ -7,8 +7,15 @@
   color: var(--color-text-primary);
   overflow-wrap: anywhere;
 }
-.monster-card-header { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 0.5em; }
-.monster-card-header h2 { font-size: 1.5rem; }
+.monster-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 0.5em;
+}
+.monster-card-header h2 {
+  font-size: 1.5rem;
+}
 .expander {
   align-self: start;
   border: 0;
@@ -18,10 +25,19 @@
   top: 3px;
   line-height: 1;
 }
-.expander:hover { color: var(--color-primary); }
-.expander path { stroke: var(--color-text-secondary); }
-.chevron { display: inline-block; transition: transform 200ms ease; }
-.chevron.expanded { transform: rotate(180deg); }
+.expander:hover {
+  color: var(--color-primary);
+}
+.expander path {
+  stroke: var(--color-text-secondary);
+}
+.chevron {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+.chevron.expanded {
+  transform: rotate(180deg);
+}
 .tag {
   display: inline-block;
   margin: 0 0.5em 0.5em 0;
@@ -32,8 +48,16 @@
   font-size: 0.8em;
   font-weight: 600;
 }
-.cursive { font-style: italic; color: var(--color-text-secondary); }
-.monster-card-divider { margin: 0.5em 0; height: 2px; border: 0; background: var(--color-accent-subtle); }
+.cursive {
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+.monster-card-divider {
+  margin: 0.5em 0;
+  height: 2px;
+  border: 0;
+  background: var(--color-accent-subtle);
+}
 .monster-card-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -41,20 +65,55 @@
   font-style: italic;
   margin-bottom: 0.5em;
 }
-.monster-card-summary p { min-width: 0; }
-.monster-details { max-height: calc(70vh - 80px); overflow-y: auto; padding-right: 5px; scrollbar-color: var(--color-border) var(--color-surface); scrollbar-width: thin; }
-.monster-details p { margin: 0.125em; padding: 4px 0; }
-.monster-details hr { margin: 0.75em 0; height: 2px; border: 0; background: var(--color-accent-subtle); }
-.stats { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 4px; text-align: center; }
-.property { font-weight: 600; }
-.pre-wrap { white-space: pre-wrap; }
-.ReactCollapse--collapse { transition: height 500ms; }
+.monster-card-summary p {
+  min-width: 0;
+}
+.monster-details {
+  max-height: calc(70vh - 80px);
+  overflow-y: auto;
+  padding-right: 5px;
+  scrollbar-color: var(--color-border) var(--color-surface);
+  scrollbar-width: thin;
+}
+.monster-details p {
+  margin: 0.125em;
+  padding: 4px 0;
+}
+.monster-details hr {
+  margin: 0.75em 0;
+  height: 2px;
+  border: 0;
+  background: var(--color-accent-subtle);
+}
+.stats {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 4px;
+  text-align: center;
+}
+.property {
+  font-weight: 600;
+}
+.pre-wrap {
+  white-space: pre-wrap;
+}
+.ReactCollapse--collapse {
+  transition: height 500ms;
+}
 @media (max-width: 1000px) {
-  .monster-card-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .monster-card-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 760px) {
-  .monster-card-summary { grid-template-columns: minmax(0, 1fr); }
+  .monster-card-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ReactCollapse--collapse, .chevron { transition: none; }
+  .ReactCollapse--collapse,
+  .chevron {
+    transition: none;
+  }
 }

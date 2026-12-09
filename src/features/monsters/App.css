@@ -32,4 +32,6 @@ select:focus-visible {
   background: rgb(50, 59, 76);
   color: var(--header-text);
 }
-.footer p { margin-right: 20px; }
+.footer p {
+  margin-right: 20px;
+}

@@ -1,51 +1,48 @@
-import React from 'react'
+import React from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 
 export default function Register(props) {
+  const [user, setUser] = React.useState({
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
 
-  const [user, setUser] = React.useState(
-    {
-      email: "",
-      password: "",
-      confirmPassword: "",
-    }
-  )
-
-  function handleChange(event){
-    setUser(prevState => ({
+  function handleChange(event) {
+    setUser((prevState) => ({
       ...prevState,
-      [event.target.name]: event.target.value
-    }))
+      [event.target.name]: event.target.value,
+    }));
   }
-  const [passwordConfirmation, setPasswordConfirmation] = React.useState(null)
-  const [emailInUse, setEmailInUse] = React.useState(false)
-   //handle register
+  const [passwordConfirmation, setPasswordConfirmation] = React.useState(null);
+  const [emailInUse, setEmailInUse] = React.useState(false);
+  //handle register
 
-   function handleRegister(event){
+  function handleRegister(event) {
     event.preventDefault();
-    setPasswordConfirmation(null)
-    if(user.password !== user.confirmPassword){
-      setPasswordConfirmation("Passwords are diffrent")
+    setPasswordConfirmation(null);
+    if (user.password !== user.confirmPassword) {
+      setPasswordConfirmation("Passwords are diffrent");
       return;
     }
     createUserWithEmailAndPassword(props.auth, user.email, user.password)
-    .then((userCredential) => {
-    const firebaseUser = userCredential.user;
-    props.setUserUID(firebaseUser.uid)
-    })
-    .catch((error) => {
-      setEmailInUse(true);
-      // const errorCode = error.code;
-      const errorMessage = error.message;
-      console.log(errorMessage)
-  });
+      .then((userCredential) => {
+        const firebaseUser = userCredential.user;
+        props.setUserUID(firebaseUser.uid);
+      })
+      .catch((error) => {
+        setEmailInUse(true);
+        // const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorMessage);
+      });
   }
 
   return (
     <>
       <form onSubmit={(event) => handleRegister(event)}>
         <label htmlFor="e-mail">Email</label>
-        <input 
+        <input
           id="e-mail"
           type="email"
           name="email"
@@ -58,7 +55,7 @@ export default function Register(props) {
         <input
           id="password"
           minLength="6"
-          required 
+          required
           type="password"
           name="password"
           placeholder="At least 6 characters"
@@ -77,10 +74,12 @@ export default function Register(props) {
           onChange={handleChange}
           value={user.confirmPassword}
         />
-        <button className='login-btn'>Sign Up</button>
-        {passwordConfirmation && <p className="error">{passwordConfirmation}</p>}
+        <button className="login-btn">Sign Up</button>
+        {passwordConfirmation && (
+          <p className="error">{passwordConfirmation}</p>
+        )}
         {emailInUse && <p className="error">E-mail already in use</p>}
       </form>
     </>
-  )
+  );
 }

@@ -1,7 +1,7 @@
-import './App.css';
-import Main from './components/Main';
+import "./App.css";
+import Main from "./components/Main";
 
-function App({theme}) {
+function App({ theme }) {
   return (
     <div className="App" id="main-container" data-theme={theme}>
       <Main />

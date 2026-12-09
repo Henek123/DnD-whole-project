@@ -30,7 +30,8 @@ section {
   font-size: 0.9rem;
 }
 
-.flex-row-nowrap, .flex-row-wrap {
+.flex-row-nowrap,
+.flex-row-wrap {
   display: flex;
 }
 
@@ -38,48 +39,73 @@ section {
   flex-wrap: wrap;
 }
 
-.flex-col, .flex-col-nowrap, .flex-col-rev-nowrap {
+.flex-col,
+.flex-col-nowrap,
+.flex-col-rev-nowrap {
   display: flex;
   flex-direction: column;
 }
 
-.char-info, .second-page-info, .spellcasting {
+.char-info,
+.second-page-info,
+.spellcasting {
   display: grid;
   grid-template-columns: minmax(180px, 1fr) minmax(0, 2.8fr);
   gap: 12px;
   margin-bottom: 14px;
 }
 
-.name, .char-details, .second-page-name, .appearance,
-.spell-class, .spellcasting-details, .ability-score > div,
-.inspiration-container, .proficiency-container, .saving-throws,
-.skills, .wis-passive, .border-square, .border-triangle,
-.hp-max, #hp-temp, .border-grey {
+.name,
+.char-details,
+.second-page-name,
+.appearance,
+.spell-class,
+.spellcasting-details,
+.ability-score > div,
+.inspiration-container,
+.proficiency-container,
+.saving-throws,
+.skills,
+.wis-passive,
+.border-square,
+.border-triangle,
+.hp-max,
+#hp-temp,
+.border-grey {
   min-width: 0;
   border: 1px solid var(--sheet-line);
   border-radius: 9px;
   background: var(--sheet-panel);
 }
 
-.name, .second-page-name, .spell-class {
+.name,
+.second-page-name,
+.spell-class {
   display: flex;
   justify-content: center;
   padding: 12px;
 }
 
-.name > div, .second-page-name, .spell-class,
-.char-details > div, .appearance > div, .spellcasting-details > div {
+.name > div,
+.second-page-name,
+.spell-class,
+.char-details > div,
+.appearance > div,
+.spellcasting-details > div {
   width: 100%;
   align-items: stretch;
   gap: 5px;
 }
 
-.char-info .flex-col-rev-nowrap, .second-page-info .flex-col-rev-nowrap,
+.char-info .flex-col-rev-nowrap,
+.second-page-info .flex-col-rev-nowrap,
 .spellcasting .flex-col-rev-nowrap {
   flex-direction: column-reverse;
 }
 
-.char-details, .appearance, .spellcasting-details {
+.char-details,
+.appearance,
+.spellcasting-details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px 14px;
@@ -90,18 +116,25 @@ label {
   font-weight: 600;
 }
 
-.char-info label, .second-page-info label, .spellcasting label,
-.weapon-desc, .grey {
+.char-info label,
+.second-page-info label,
+.spellcasting label,
+.weapon-desc,
+.grey {
   color: var(--color-text-secondary);
 }
 
-.char-info label, .second-page-info label, .spellcasting label {
+.char-info label,
+.second-page-info label,
+.spellcasting label {
   font-size: 0.68rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-input:not([type="checkbox"]), textarea, .feats-and-traits-type {
+input:not([type="checkbox"]),
+textarea,
+.feats-and-traits-type {
   min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--color-border);
@@ -115,7 +148,9 @@ input:not([type="checkbox"]), textarea, .feats-and-traits-type {
   cursor: pointer;
 }
 
-.char-info input, .second-page-info input, .spellcasting input {
+.char-info input,
+.second-page-info input,
+.spellcasting input {
   width: 100%;
   padding: 6px 3px;
   border: 0;
@@ -124,8 +159,11 @@ input:not([type="checkbox"]), textarea, .feats-and-traits-type {
   background: transparent;
 }
 
-input:not([type="checkbox"]):focus-visible, textarea:focus-visible, .feats-and-traits-type:focus-visible,
-button:focus-visible, input[type="checkbox"]:focus-visible {
+input:not([type="checkbox"]):focus-visible,
+textarea:focus-visible,
+.feats-and-traits-type:focus-visible,
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -135,7 +173,8 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
@@ -155,8 +194,14 @@ textarea {
   resize: vertical;
 }
 
-.first-column, .second-column, .third-column, .fourth-column,
-.fifth-column, .sixth-column, .seventh-column, .eighth-column {
+.first-column,
+.second-column,
+.third-column,
+.fourth-column,
+.fifth-column,
+.sixth-column,
+.seventh-column,
+.eighth-column {
   min-width: 0;
 }
 
@@ -164,7 +209,9 @@ textarea {
   padding: 12px;
 }
 
-.border-square > p, .death-saves > p, .character-notes > label {
+.border-square > p,
+.death-saves > p,
+.character-notes > label {
   margin: 10px 0 0;
   color: var(--color-text-secondary);
   font-size: 0.75rem;
@@ -174,7 +221,9 @@ textarea {
   text-transform: uppercase;
 }
 
-.weapons-spells, .equipment-money, .allies {
+.weapons-spells,
+.equipment-money,
+.allies {
   gap: 8px;
 }
 

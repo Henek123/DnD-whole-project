@@ -1,12 +1,37 @@
 export type SheetValues = Record<string, string | boolean | null | undefined>;
 
 export const abilities = [
-  { id: "strength", bonusId: "str-bonus", label: "Strength", abbreviation: "Str" },
-  { id: "dexterity", bonusId: "dex-bonus", label: "Dexterity", abbreviation: "Dex" },
-  { id: "constitution", bonusId: "con-bonus", label: "Constitution", abbreviation: "Con" },
+  {
+    id: "strength",
+    bonusId: "str-bonus",
+    label: "Strength",
+    abbreviation: "Str",
+  },
+  {
+    id: "dexterity",
+    bonusId: "dex-bonus",
+    label: "Dexterity",
+    abbreviation: "Dex",
+  },
+  {
+    id: "constitution",
+    bonusId: "con-bonus",
+    label: "Constitution",
+    abbreviation: "Con",
+  },
   { id: "wisdom", bonusId: "wis-bonus", label: "Wisdom", abbreviation: "Wis" },
-  { id: "inteligence", bonusId: "int-bonus", label: "Intelligence", abbreviation: "Int" },
-  { id: "charisma", bonusId: "cha-bonus", label: "Charisma", abbreviation: "Cha" },
+  {
+    id: "inteligence",
+    bonusId: "int-bonus",
+    label: "Intelligence",
+    abbreviation: "Int",
+  },
+  {
+    id: "charisma",
+    bonusId: "cha-bonus",
+    label: "Charisma",
+    abbreviation: "Cha",
+  },
 ];
 
 export const skills = [
@@ -51,25 +76,33 @@ export function proficiencyBonusForClass(classAndLevel: string = "") {
   return 0;
 }
 
-export function readSavedValues(storage: Pick<Storage, "length" | "key" | "getItem">) {
+export function readSavedValues(
+  storage: Pick<Storage, "length" | "key" | "getItem">,
+) {
   const values: SheetValues = {};
   for (let index = 0; index < storage.length; index += 1) {
     const key = storage.key(index);
     if (key !== null) values[key] = storage.getItem(key);
   }
-  values.proficiency ??= String(proficiencyBonusForClass(
-    typeof values.class === "string" ? values.class : "",
-  ));
+  values.proficiency ??= String(
+    proficiencyBonusForClass(
+      typeof values.class === "string" ? values.class : "",
+    ),
+  );
   return values;
 }
 
-export function calculateAbilityBonuses(values: SheetValues): Record<string, string> {
+export function calculateAbilityBonuses(
+  values: SheetValues,
+): Record<string, string> {
   return Object.fromEntries(
     abilities.map(({ id, bonusId }) => {
       const score = values[id];
       return [
         bonusId,
-        score === undefined || score === "" ? "" : String(Math.floor((numericValue(score) - 10) / 2)),
+        score === undefined || score === ""
+          ? ""
+          : String(Math.floor((numericValue(score) - 10) / 2)),
       ];
     }),
   );
@@ -79,13 +112,18 @@ export function calculateSheet(values: SheetValues) {
   const abilityBonuses = calculateAbilityBonuses(values);
   const proficiency = numericValue(values.proficiency);
   const bonuses: Record<string, string> = {};
-  const calculateBonus = ({ id, ability }: { id: string; ability: string }, bonusId: string) => {
+  const calculateBonus = (
+    { id, ability }: { id: string; ability: string },
+    bonusId: string,
+  ) => {
     const stat = abilities.find((item) => item.id === ability);
     if (!stat) throw new Error(`Unknown ability: ${ability}`);
     const statBonus = numericValue(abilityBonuses[stat.bonusId]);
     const proficient = values[id] === true || values[id] === "true";
     const userBonus = numericValue(values[`${bonusId}-user`]);
-    bonuses[bonusId] = String(statBonus + (proficient ? proficiency : 0) + userBonus);
+    bonuses[bonusId] = String(
+      statBonus + (proficient ? proficiency : 0) + userBonus,
+    );
   };
 
   skills.forEach((skill) => calculateBonus(skill, `${skill.id}-bonus`));
@@ -106,8 +144,13 @@ export function getBonusBase(values: SheetValues, bonusId: string) {
 
   const ability = abilities.find(({ id }) => id === entry.ability);
   if (!ability) throw new Error(`Unknown ability: ${entry.ability}`);
-  const statBonus = numericValue(calculateAbilityBonuses(values)[ability.bonusId]);
-  return statBonus + (values[entry.id] === true || values[entry.id] === "true"
-    ? numericValue(values.proficiency)
-    : 0);
+  const statBonus = numericValue(
+    calculateAbilityBonuses(values)[ability.bonusId],
+  );
+  return (
+    statBonus +
+    (values[entry.id] === true || values[entry.id] === "true"
+      ? numericValue(values.proficiency)
+      : 0)
+  );
 }

@@ -8,14 +8,21 @@ import {
 } from "../domain/characterSheet";
 
 export default function useCharacterSheet() {
-  const [values, setValues] = useState(() => readSavedValues(window.localStorage));
+  const [values, setValues] = useState(() =>
+    readSavedValues(window.localStorage),
+  );
   const [bonusDrafts, setBonusDrafts] = useState<Record<string, string>>({});
   const { abilityBonuses, bonuses, passiveWis } = calculateSheet(values);
   const derived = { ...bonuses, ...bonusDrafts, passiveWis };
 
-  function handleFieldChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
+  function handleFieldChange(
+    event: ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) {
     const { id, type, value } = event.target;
-    const checked = event.target instanceof HTMLInputElement && event.target.checked;
+    const checked =
+      event.target instanceof HTMLInputElement && event.target.checked;
     if (!id) return;
 
     const fieldValue = type === "checkbox" ? checked : value;
@@ -26,8 +33,10 @@ export default function useCharacterSheet() {
       window.localStorage.setItem(id, value);
     }
 
-    const proficiency = id === "class" ? String(proficiencyBonusForClass(value)) : null;
-    if (proficiency !== null) window.localStorage.setItem("proficiency", proficiency);
+    const proficiency =
+      id === "class" ? String(proficiencyBonusForClass(value)) : null;
+    if (proficiency !== null)
+      window.localStorage.setItem("proficiency", proficiency);
     setValues((current) => {
       const next = { ...current, [id]: fieldValue };
       if (proficiency !== null) next.proficiency = proficiency;
@@ -66,5 +75,12 @@ export default function useCharacterSheet() {
     });
   }
 
-  return { values, derived, abilityBonuses, handleFieldChange, handleBonusChange, handleBonusBlur };
+  return {
+    values,
+    derived,
+    abilityBonuses,
+    handleFieldChange,
+    handleBonusChange,
+    handleBonusBlur,
+  };
 }

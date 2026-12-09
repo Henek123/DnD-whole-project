@@ -58,7 +58,9 @@ input.ability {
   gap: 10px;
 }
 
-.inspiration-container, .proficiency-container, .wis-passive {
+.inspiration-container,
+.proficiency-container,
+.wis-passive {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -66,17 +68,21 @@ input.ability {
   font-size: 0.8rem;
 }
 
-#inspiration, #proficiency, #passive-wis {
+#inspiration,
+#proficiency,
+#passive-wis {
   width: 48px;
   padding: 7px 4px;
   text-align: center;
 }
 
-.saving-throws, .skills {
+.saving-throws,
+.skills {
   padding: 10px;
 }
 
-.saving-throws > div, .skills > div {
+.saving-throws > div,
+.skills > div {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -85,11 +91,13 @@ input.ability {
   font-size: 0.75rem;
 }
 
-.saving-throws label, .skills label {
+.saving-throws label,
+.skills label {
   font-weight: 400;
 }
 
-.saves-bonus, .skill-bonus {
+.saves-bonus,
+.skill-bonus {
   width: 3.5em;
   height: 2em;
   text-align: center;
@@ -111,11 +119,13 @@ input.ability {
   margin-top: 12px;
 }
 
-.other-proficiencies-container, .features-container {
+.other-proficiencies-container,
+.features-container {
   margin-top: 12px;
 }
 
-.other-proficiencies, .feats-and-traits {
+.other-proficiencies,
+.feats-and-traits {
   gap: 6px;
   margin-top: 6px;
 }
@@ -130,16 +140,22 @@ input.ability {
   grid-column: span 6;
 }
 
-.second-column > .armor-class, .second-column > .initiative,
+.second-column > .armor-class,
+.second-column > .initiative,
 .second-column > .speed {
   grid-column: span 2;
 }
 
-.second-column > .hit-dice, .second-column > .death-saves {
+.second-column > .hit-dice,
+.second-column > .death-saves {
   grid-column: span 3;
 }
 
-.armor-class, .initiative, .speed, #hp-temp, .hp-max {
+.armor-class,
+.initiative,
+.speed,
+#hp-temp,
+.hp-max {
   padding: 10px;
 }
 
@@ -147,19 +163,30 @@ input.ability {
   border-radius: 14px 14px 40% 40% / 14px 14px 28px 28px;
 }
 
-.armor-class input, .initiative input, .speed input {
+.armor-class input,
+.initiative input,
+.speed input {
   text-align: center;
   font-weight: 700;
   font-size: 1.1rem;
 }
 
-.armor-class, .initiative, .speed, #hp-temp, .hp-current, .hp-dice {
+.armor-class,
+.initiative,
+.speed,
+#hp-temp,
+.hp-current,
+.hp-dice {
   align-items: stretch;
   gap: 8px;
 }
 
-.armor-class label, .initiative label, .speed label, #hp-temp label,
-.hp-current label, .hp-dice label {
+.armor-class label,
+.initiative label,
+.speed label,
+#hp-temp label,
+.hp-current label,
+.hp-dice label {
   font-size: 0.75rem;
   color: var(--color-text-secondary);
 }
@@ -168,7 +195,8 @@ input.ability {
   display: none;
 }
 
-.hp-maximum, .hp-dice-total {
+.hp-maximum,
+.hp-dice-total {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -177,7 +205,8 @@ input.ability {
   font-size: 0.75rem;
 }
 
-#max-hp, #total-dice {
+#max-hp,
+#total-dice {
   width: 58px;
 }
 
@@ -187,20 +216,23 @@ input.ability {
   justify-content: center;
 }
 
-.successes-container, .failures-container {
+.successes-container,
+.failures-container {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.successes-container p, .failures-container p {
+.successes-container p,
+.failures-container p {
   flex-basis: 100%;
   margin: 4px 0;
   color: var(--color-text-secondary);
   font-size: 0.7rem;
 }
 
-.weapon-desc, .weapon {
+.weapon-desc,
+.weapon {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
@@ -262,11 +294,13 @@ input.ability {
   width: 30% !important;
 }
 
-.other-proficiencies-type, .feats-and-traits-type {
+.other-proficiencies-type,
+.feats-and-traits-type {
   width: 25%;
 }
 
-.other-proficiencies-type-name, .feats-and-traits-type-name {
+.other-proficiencies-type-name,
+.feats-and-traits-type-name {
   width: 75%;
 }
 
@@ -285,9 +319,9 @@ input.ability {
   }
 }
 
-
 @media (max-width: 760px) {
-  .char-info, .main-stats {
+  .char-info,
+  .main-stats {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -306,11 +340,13 @@ input.ability {
     gap: 8px;
   }
 
-  .saving-throws, .skills {
+  .saving-throws,
+  .skills {
     padding: 8px;
   }
 
-  .skills > div, .saving-throws > div {
+  .skills > div,
+  .saving-throws > div {
     gap: 4px;
     font-size: 0.7rem;
   }

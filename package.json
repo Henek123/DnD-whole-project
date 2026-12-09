@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css}\" \"index.html\" \"vite.config.ts\" \"tsconfig*.json\" \"package.json\" \".oxlintrc.json\" \".github/workflows/*.yml\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,css}\" \"index.html\" \"vite.config.ts\" \"tsconfig*.json\" \"package.json\" \".oxlintrc.json\" \".github/workflows/*.yml\"",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -24,6 +26,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
     "postcss-prefix-selector": "^2.2.1",
+    "prettier": "^3.10.2",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   },
