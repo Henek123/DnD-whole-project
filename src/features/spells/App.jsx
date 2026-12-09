@@ -4,31 +4,61 @@ import React from "react";
 import { doc, writeBatch, getDoc } from "firebase/firestore";
 import Footer from "./components/Footer.jsx";
 
-function App({ db, authLoading, userUID, theme, showOverlay, setShowOverlay }) {
-  const [cloudDataError, setCloudDataError] = React.useState(null);
+function App({
+  db,
+  authLoading,
+  authRevision = 0,
+  userUID,
+  theme,
+  showOverlay,
+  setShowOverlay,
+}) {
+  const [cloudDataErrorState, setCloudDataErrorState] = React.useState({
+    userUID: null,
+    authRevision: null,
+    error: null,
+  });
   const [loadAttempt, setLoadAttempt] = React.useState(0);
   const [saveAttempt, setSaveAttempt] = React.useState(0);
-  const [loadedUserUID, setLoadedUserUID] = React.useState(null);
-  const loadedSpells = React.useRef(null);
-  const [userDataLoading, setUserDataLoading] = React.useState(false);
+  const [loadedSpells, setLoadedSpells] = React.useState(null);
+  const [failedUserSession, setFailedUserSession] = React.useState(null);
   const [savedSpells, setSavedSpells] = React.useState([]);
   const [preparedSpells, setPreparedSpells] = React.useState([]);
+  const [guestSavedSpells, setGuestSavedSpells] = React.useState([]);
+  const [guestPreparedSpells, setGuestPreparedSpells] = React.useState([]);
+
+  const isUserDataLoaded = Boolean(
+    userUID &&
+    loadedSpells?.userUID === userUID &&
+    loadedSpells.authRevision === authRevision,
+  );
+  const loadFailed = Boolean(
+    userUID &&
+    failedUserSession?.userUID === userUID &&
+    failedUserSession.authRevision === authRevision,
+  );
+  const userDataLoading = Boolean(userUID && !isUserDataLoaded && !loadFailed);
+  const cloudDataError =
+    userDataLoading ||
+    cloudDataErrorState.userUID !== userUID ||
+    cloudDataErrorState.authRevision !== authRevision
+      ? null
+      : cloudDataErrorState.error;
+  const visibleSavedSpells = userUID
+    ? isUserDataLoaded
+      ? savedSpells
+      : []
+    : guestSavedSpells;
+  const visiblePreparedSpells = userUID
+    ? isUserDataLoaded
+      ? preparedSpells
+      : []
+    : guestPreparedSpells;
 
   React.useEffect(() => {
-    if (!userUID) {
-      setSavedSpells([]);
-      setPreparedSpells([]);
-      setLoadedUserUID(null);
-      loadedSpells.current = null;
-      setUserDataLoading(false);
-      setCloudDataError(null);
-      return undefined;
-    }
+    if (!userUID) return undefined;
 
     let cancelled = false;
-    setLoadedUserUID(null);
-    setCloudDataError(null);
-    setUserDataLoading(true);
 
     async function loadUserSpells() {
       try {
@@ -48,15 +78,17 @@ function App({ db, authLoading, userUID, theme, showOverlay, setShowOverlay }) {
         }
 
         if (!cancelled) {
-          loadedSpells.current = { userUID, saved, prepared };
+          setLoadedSpells({ userUID, authRevision, saved, prepared });
           setSavedSpells(saved);
           setPreparedSpells(prepared);
-          setLoadedUserUID(userUID);
+          setFailedUserSession(null);
+          setCloudDataErrorState({ userUID, authRevision, error: null });
         }
       } catch (error) {
-        if (!cancelled) setCloudDataError(error);
-      } finally {
-        if (!cancelled) setUserDataLoading(false);
+        if (!cancelled) {
+          setFailedUserSession({ userUID, authRevision });
+          setCloudDataErrorState({ userUID, authRevision, error });
+        }
       }
     }
 
@@ -64,15 +96,13 @@ function App({ db, authLoading, userUID, theme, showOverlay, setShowOverlay }) {
     return () => {
       cancelled = true;
     };
-  }, [db, userUID, loadAttempt]);
+  }, [db, userUID, authRevision, loadAttempt]);
 
   React.useEffect(() => {
-    if (!userUID || loadedUserUID !== userUID) return undefined;
+    if (!userUID || !isUserDataLoaded) return undefined;
     if (
-      loadedSpells.current &&
-      loadedSpells.current.userUID === userUID &&
-      loadedSpells.current.saved === savedSpells &&
-      loadedSpells.current.prepared === preparedSpells
+      loadedSpells.saved === savedSpells &&
+      loadedSpells.prepared === preparedSpells
     )
       return undefined;
 
@@ -85,41 +115,60 @@ function App({ db, authLoading, userUID, theme, showOverlay, setShowOverlay }) {
     batch
       .commit()
       .then(() => {
-        if (!cancelled) setCloudDataError(null);
+        if (!cancelled) {
+          setCloudDataErrorState((previous) =>
+            previous.userUID === userUID &&
+            previous.authRevision === authRevision
+              ? { userUID: null, authRevision: null, error: null }
+              : previous,
+          );
+        }
       })
       .catch((error) => {
-        if (!cancelled) setCloudDataError(error);
+        if (!cancelled)
+          setCloudDataErrorState({ userUID, authRevision, error });
       });
 
     return () => {
       cancelled = true;
     };
-  }, [db, userUID, loadedUserUID, savedSpells, preparedSpells, saveAttempt]);
+  }, [
+    db,
+    userUID,
+    authRevision,
+    isUserDataLoaded,
+    loadedSpells,
+    savedSpells,
+    preparedSpells,
+    saveAttempt,
+  ]);
 
   function addSavedSpell(spellName) {
-    setSavedSpells((previous) =>
+    const update = userUID ? setSavedSpells : setGuestSavedSpells;
+    update((previous) =>
       previous.includes(spellName) ? previous : [...previous, spellName],
     );
   }
 
   function removeSavedSpell(spellName) {
-    setSavedSpells((previous) => previous.filter((item) => item !== spellName));
+    const update = userUID ? setSavedSpells : setGuestSavedSpells;
+    update((previous) => previous.filter((item) => item !== spellName));
   }
 
   function addPreparedSpell(spellName) {
-    setPreparedSpells((previous) =>
+    const update = userUID ? setPreparedSpells : setGuestPreparedSpells;
+    update((previous) =>
       previous.includes(spellName) ? previous : [...previous, spellName],
     );
   }
 
   function removePreparedSpell(spellName) {
-    setPreparedSpells((previous) =>
-      previous.filter((item) => item !== spellName),
-    );
+    const update = userUID ? setPreparedSpells : setGuestPreparedSpells;
+    update((previous) => previous.filter((item) => item !== spellName));
   }
 
   const canEditSavedSpells =
-    !authLoading && !userDataLoading && (!userUID || loadedUserUID === userUID);
+    !authLoading && !userDataLoading && (!userUID || isUserDataLoaded);
 
   return (
     <div data-theme={theme} id="main-container">
@@ -130,7 +179,8 @@ function App({ db, authLoading, userUID, theme, showOverlay, setShowOverlay }) {
             <button
               type="button"
               onClick={() => {
-                if (loadedUserUID !== userUID) {
+                if (!isUserDataLoaded) {
+                  setFailedUserSession(null);
                   setLoadAttempt((attempt) => attempt + 1);
                 } else {
                   setSaveAttempt((attempt) => attempt + 1);
@@ -143,10 +193,10 @@ function App({ db, authLoading, userUID, theme, showOverlay, setShowOverlay }) {
         </p>
       )}
       <Main
-        savedSpells={savedSpells}
+        savedSpells={visibleSavedSpells}
         addSavedSpell={addSavedSpell}
         removeSavedSpell={removeSavedSpell}
-        preparedSpells={preparedSpells}
+        preparedSpells={visiblePreparedSpells}
         addPreparedSpell={addPreparedSpell}
         removePreparedSpell={removePreparedSpell}
         showOverlay={showOverlay}

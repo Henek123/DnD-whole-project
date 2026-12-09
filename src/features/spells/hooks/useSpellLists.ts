@@ -37,27 +37,22 @@ export function useFilteredSpells(
   values: string[],
   filterName: "className" | "school",
 ) {
-  const [spells, setSpells] = React.useState<SpellSummary[] | null>(null);
-  const [isLoading, setIsLoading] = React.useState(false);
-  const [error, setError] = React.useState<Error | null>(null);
+  const [result, setResult] = React.useState<{
+    key: string;
+    spells: SpellSummary[] | null;
+    error: Error | null;
+  }>({ key: "", spells: null, error: null });
   const [attempt, setAttempt] = React.useState(0);
+  const requestKey = JSON.stringify([filterName, values, attempt]);
   const retry = React.useCallback(
     () => setAttempt((previous) => previous + 1),
     [],
   );
 
   React.useEffect(() => {
-    if (values.length === 0) {
-      setSpells(null);
-      setIsLoading(false);
-      setError(null);
-      return undefined;
-    }
+    if (values.length === 0) return undefined;
 
     let cancelled = false;
-    setSpells(null);
-    setIsLoading(true);
-    setError(null);
 
     Promise.all(values.map((value) => getSpells({ [filterName]: value })))
       .then((lists) => {
@@ -68,50 +63,65 @@ export function useFilteredSpells(
               if (!byIndex.has(spell.index)) byIndex.set(spell.index, spell);
             }),
           );
-          setSpells([...byIndex.values()]);
+          setResult({
+            key: requestKey,
+            spells: [...byIndex.values()],
+            error: null,
+          });
         }
       })
       .catch((error: unknown) => {
-        if (!cancelled)
-          setError(error instanceof Error ? error : new Error(String(error)));
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
+        if (!cancelled) {
+          setResult({
+            key: requestKey,
+            spells: null,
+            error: error instanceof Error ? error : new Error(String(error)),
+          });
+        }
       });
 
     return () => {
       cancelled = true;
     };
-  }, [values, filterName, attempt]);
+  }, [values, filterName, requestKey]);
 
-  return { spells, isLoading, error, retry };
+  const currentResult = result.key === requestKey ? result : null;
+
+  return {
+    spells: currentResult?.spells ?? null,
+    isLoading: values.length > 0 && currentResult === null,
+    error: currentResult?.error ?? null,
+    retry,
+  };
 }
 
 export default function useSpellLists(classes: string[], schools: string[]) {
-  const [spellSummaries, setSpellSummaries] = React.useState<SpellSummary[]>(
-    [],
-  );
-  const [isLoading, setIsLoading] = React.useState(true);
-  const [error, setError] = React.useState<Error | null>(null);
+  const [summaryResult, setSummaryResult] = React.useState<{
+    attempt: number;
+    spells: SpellSummary[];
+    error: Error | null;
+  }>({ attempt: -1, spells: [], error: null });
   const [attempt, setAttempt] = React.useState(0);
   const classResults = useFilteredSpells(classes, "className");
   const schoolResults = useFilteredSpells(schools, "school");
 
   React.useEffect(() => {
     let cancelled = false;
-    setIsLoading(true);
-    setError(null);
 
     getSpells()
       .then((spells) => {
-        if (!cancelled) setSpellSummaries(spells);
+        if (!cancelled) {
+          setSummaryResult({ attempt, spells, error: null });
+        }
       })
       .catch((error: unknown) => {
-        if (!cancelled)
-          setError(error instanceof Error ? error : new Error(String(error)));
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
+        if (!cancelled) {
+          setSummaryResult((previous) => ({
+            attempt,
+            spells: previous.spells,
+            error: error instanceof Error ? error : new Error(String(error)),
+          }));
+        }
       });
 
     return () => {
@@ -119,6 +129,9 @@ export default function useSpellLists(classes: string[], schools: string[]) {
     };
   }, [attempt]);
 
+  const spellSummaries = summaryResult.spells;
+  const isLoading = summaryResult.attempt !== attempt;
+  const error = summaryResult.attempt === attempt ? summaryResult.error : null;
   const availableSpells = classes.length
     ? classResults.spells || []
     : spellSummaries;

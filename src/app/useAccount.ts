@@ -1,10 +1,23 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { initializeAccount } from "../services/firebase";
 
 export default function useAccount() {
   const [{ auth, db, error: firebaseError }] = useState(initializeAccount);
-  const [userUID, setUserUID] = useState<string | false>(false);
+  const [{ userUID, authRevision }, setIdentity] = useState<{
+    userUID: string | false;
+    authRevision: number;
+  }>({
+    userUID: false,
+    authRevision: 0,
+  });
+  const setUserUID = useCallback((nextUserUID: string | false) => {
+    setIdentity((current) =>
+      current.userUID === nextUserUID
+        ? current
+        : { userUID: nextUserUID, authRevision: current.authRevision + 1 },
+    );
+  }, []);
   const [authLoading, setAuthLoading] = useState(!!auth);
   const [authError, setAuthError] = useState<unknown>(null);
 
@@ -22,7 +35,7 @@ export default function useAccount() {
         setAuthLoading(false);
       },
     );
-  }, [auth]);
+  }, [auth, setUserUID]);
 
   return {
     auth,
@@ -30,6 +43,7 @@ export default function useAccount() {
     firebaseError,
     authError,
     authLoading,
+    authRevision,
     userUID,
     setUserUID,
   };

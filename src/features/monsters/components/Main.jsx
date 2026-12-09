@@ -2,7 +2,6 @@ import React from "react";
 import MonsterCard from "./MonsterCard";
 import Filters from "./Filters";
 import SearchBar from "./SearchBar";
-import Calculator from "./Calculator";
 import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import useMonsters from "../hooks/useMonsters";
 import "./styles/Main.css";
@@ -162,7 +161,6 @@ export default function Main() {
             <button onClick={retryLoading}>Retry</button>
           )}
         </div>
-        {/* <Calculator /> */}
         {list}
         {!loadingList &&
           completed === monsterList.length &&

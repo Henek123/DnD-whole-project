@@ -15,10 +15,6 @@ export default function useMonsters() {
 
   React.useEffect(() => {
     const controller = new AbortController();
-    setLoadingList(true);
-    setListError("");
-    setCompleted(0);
-    setFailures([]);
 
     async function load() {
       try {
@@ -59,6 +55,14 @@ export default function useMonsters() {
     return () => controller.abort();
   }, [retry]);
 
+  function retryLoading() {
+    setLoadingList(true);
+    setListError("");
+    setCompleted(0);
+    setFailures([]);
+    setRetry((previous) => previous + 1);
+  }
+
   return {
     monsterList,
     monsters,
@@ -66,6 +70,6 @@ export default function useMonsters() {
     completed,
     failures,
     listError,
-    retryLoading: () => setRetry((previous) => previous + 1),
+    retryLoading,
   };
 }
